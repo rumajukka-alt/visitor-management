@@ -26,4 +26,4 @@ All CRUD operations successful.
 
 ## Result
 
-NOT RUN
+NO RUN

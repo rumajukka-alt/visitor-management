@@ -1,0 +1,22 @@
+from packages.database.visit_repository import VisitRepository
+
+
+class VisitService:
+
+    def __init__(self):
+
+        self.repository = VisitRepository()
+
+    def get_visits(self):
+
+        return self.repository.get_all()
+
+    def get_visit_count(self):
+
+        return self.repository.count()
+
+    def get_dashboard_data(self):
+
+        return {
+            "visitors": self.repository.count()
+        }
