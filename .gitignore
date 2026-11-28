@@ -11,6 +11,7 @@ htmlcov/
 node_modules/
 dist/
 build/
+tools/**
 .vite/
 
 .DS_Store
