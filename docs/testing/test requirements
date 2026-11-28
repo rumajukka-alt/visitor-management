@@ -1,0 +1,56 @@
+# Visitor Management System
+
+## Test Requirements
+
+### Database
+
+#### TR-DB-001
+Application shall establish a connection to PostgreSQL.
+
+#### TR-DB-002
+Required schema shall exist in the database.
+
+#### TR-DB-003
+CRUD operations shall be supported for visitors.
+
+---
+
+### Visitor Management
+
+#### TR-VIS-001
+Visitor information can be created.
+
+#### TR-VIS-002
+Visitor information can be retrieved.
+
+#### TR-VIS-003
+Visitor information can be updated.
+
+#### TR-VIS-004
+Visitor information can be deleted.
+
+---
+
+### NDA
+
+#### TR-NDA-001
+Active NDA version shall be retrievable.
+
+#### TR-NDA-002
+Visitor shall accept NDA before signing.
+
+#### TR-NDA-003
+Accepted NDA version shall be stored permanently.
+
+---
+
+### Signature
+
+#### TR-SIG-001
+Visitor signature shall be stored.
+
+#### TR-SIG-002
+Signature shall be linked to a visit.
+
+#### TR-SIG-003
+Signature timestamp shall be recorded.
