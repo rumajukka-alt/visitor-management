@@ -1,3 +1,11 @@
+# --------------------------------
+# Visitor Management System
+# Version 0.1.1
+# File: test_services.py
+# Copyright: BigJ @2026
+# --------------------------------
+
+
 import sys
 from pathlib import Path
 

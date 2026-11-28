@@ -1,3 +1,16 @@
+<!--
+--------------------------------
+Visitor Management System
+Version 0.1.1
+File: README.md
+Copyright: BigJ @2026
+--------------------------------
+-->
+
+-->
+
+-->
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.

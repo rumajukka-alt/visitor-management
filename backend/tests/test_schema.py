@@ -1,3 +1,11 @@
+# --------------------------------
+# Visitor Management System
+# Version 0.1.1
+# File: test_schema.py
+# Copyright: BigJ @2026
+# --------------------------------
+
+
 from packages.database.db_utils import get_connection
 
 

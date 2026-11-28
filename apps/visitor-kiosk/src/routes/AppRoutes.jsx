@@ -1,3 +1,11 @@
+// --------------------------------
+// Visitor Management System
+// Version 0.1.1
+// File: AppRoutes.jsx
+// Copyright: BigJ @2026
+// --------------------------------
+
+
 import { Routes, Route } from "react-router-dom";
 
 import WelcomePage from "../pages/WelcomePage";

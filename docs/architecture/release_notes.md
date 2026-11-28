@@ -1,3 +1,16 @@
+<!--
+--------------------------------
+Visitor Management System
+Version 0.1.1
+File: release_notes.md
+Copyright: BigJ @2026
+--------------------------------
+-->
+
+-->
+
+-->
+
 # Release Notes
 
 ## v0.1.0

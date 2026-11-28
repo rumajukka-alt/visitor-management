@@ -1,3 +1,11 @@
+// --------------------------------
+// Visitor Management System
+// Version 0.1.1
+// File: WelcomePage.jsx
+// Copyright: BigJ @2026
+// --------------------------------
+
+
 import { useNavigate } from "react-router-dom";
 
 export default function WelcomePage() {

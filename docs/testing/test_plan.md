@@ -1,3 +1,16 @@
+<!--
+--------------------------------
+Visitor Management System
+Version 0.1.1
+File: test_plan.md
+Copyright: BigJ @2026
+--------------------------------
+-->
+
+-->
+
+-->
+
 # Test Plan
 
 ## Automated Test Suite

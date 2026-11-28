@@ -1,3 +1,11 @@
+// --------------------------------
+// Visitor Management System
+// Version 0.1.1
+// File: vite.config.js
+// Copyright: BigJ @2026
+// --------------------------------
+
+
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 

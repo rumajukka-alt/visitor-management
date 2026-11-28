@@ -1,3 +1,11 @@
+# --------------------------------
+# Visitor Management System
+# Version 0.1.1
+# File: main.py
+# Copyright: BigJ @2026
+# --------------------------------
+
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 

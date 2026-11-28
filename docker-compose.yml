@@ -1,3 +1,10 @@
+# --------------------------------
+# Visitor Management System
+# Version 0.1.1
+# File: docker-compose.yml
+# Copyright: BigJ @2026
+# --------------------------------
+
 services:
   postgres:
     image: postgres:16-alpine

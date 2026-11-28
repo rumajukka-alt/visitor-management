@@ -1,3 +1,11 @@
+// --------------------------------
+// Visitor Management System
+// Version 0.1.1
+// File: api.js
+// Copyright: BigJ @2026
+// --------------------------------
+
+
 import axios from "axios";
 
 export default axios.create({

@@ -1,3 +1,11 @@
+# --------------------------------
+# Visitor Management System
+# Version 0.1.1
+# File: nda_service.py
+# Copyright: BigJ @2026
+# --------------------------------
+
+
 from packages.database.nda_repository import NdaRepository
 
 

@@ -1,3 +1,11 @@
+// --------------------------------
+// Visitor Management System
+// Version 0.1.1
+// File: CompletedPage.jsx
+// Copyright: BigJ @2026
+// --------------------------------
+
+
 export default function CompletedPage() {
 
     return (

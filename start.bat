@@ -1,3 +1,12 @@
+@rem --------------------------------
+@rem Visitor Management System
+@rem Version 0.1.1
+@rem File: start.bat
+@rem Copyright: BigJ @2026
+@rem --------------------------------
+
+@echo off
+
 @echo off
 
 echo ========================================

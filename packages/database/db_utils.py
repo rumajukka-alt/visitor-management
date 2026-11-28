@@ -1,7 +1,8 @@
-# -------------------------------
-# Potrges SQL connection utility
-# Version 2.2.1.4
-# db_utils.py
+# --------------------------------
+# Visitor Management System
+# Version 2.2.4
+# File: db_utils.py
+# Copyright: BigJ @2026
 # --------------------------------
 
 from dotenv import load_dotenv

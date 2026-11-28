@@ -1,3 +1,11 @@
+# --------------------------------
+# Visitor Management System
+# Version 0.1.1
+# File: visits.py
+# Copyright: BigJ @2026
+# --------------------------------
+
+
 from fastapi import APIRouter
 
 from backend.services.visit_service import VisitService

@@ -1,3 +1,11 @@
+// --------------------------------
+// Visitor Management System
+// Version 0.1.1
+// File: SignaturePage.jsx
+// Copyright: BigJ @2026
+// --------------------------------
+
+
 import { useNavigate } from "react-router-dom";
 
 export default function SignaturePage() {

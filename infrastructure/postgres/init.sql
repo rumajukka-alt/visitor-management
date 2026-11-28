@@ -1,3 +1,11 @@
+-- --------------------------------
+-- Visitor Management System
+-- Version 0.1.1
+-- File: init.sql
+-- Copyright: BigJ @2026
+-- --------------------------------
+
+
 -- =====================================================
 -- Visitor Management System
 -- Initial Database Schema

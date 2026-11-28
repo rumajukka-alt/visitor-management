@@ -1,3 +1,16 @@
+<!--
+--------------------------------
+Visitor Management System
+Version 0.1.1
+File: system_overview.md
+Copyright: BigJ @2026
+--------------------------------
+-->
+
+-->
+
+-->
+
 # Visitor Management System
 
 Version: 0.1.0

@@ -1,3 +1,16 @@
+<!--
+--------------------------------
+Visitor Management System
+Version 0.1.1
+File: TC-DB-004.md
+Copyright: BigJ @2026
+--------------------------------
+-->
+
+-->
+
+-->
+
 # TC-DB-004
 
 ## Title
@@ -52,4 +65,3 @@ Expected output:
 [PASS] signatures: 5
 
 TC-DB-004 PASS
-
