@@ -1,10 +1,19 @@
 .env
+.env.*
+!.env.example
 
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
 
 node_modules/
-
 dist/
 build/
-tools/
+.vite/
+
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

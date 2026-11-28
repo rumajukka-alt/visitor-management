@@ -15,7 +15,8 @@ class NdaRepository:
                 SELECT
                     id,
                     version_number,
-                    title
+                    title,
+                    document_text
                 FROM nda_versions
                 WHERE is_active = TRUE
                 LIMIT 1

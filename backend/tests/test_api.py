@@ -4,7 +4,7 @@ import requests
 BASE_URL = "http://127.0.0.1:8000"
 
 
-def test_endpoint(path):
+def check_endpoint(path):
 
     try:
 
@@ -44,31 +44,31 @@ def run_tests():
     results = []
 
     results.append(
-        test_endpoint("/")
+        check_endpoint("/")
     )
 
     results.append(
-        test_endpoint("/visitors")
+        check_endpoint("/visitors")
     )
 
     results.append(
-        test_endpoint("/visitors/count")
+        check_endpoint("/visitors/count")
     )
 
     results.append(
-        test_endpoint("/hosts")
+        check_endpoint("/hosts")
     )
 
     results.append(
-        test_endpoint("/visits")
+        check_endpoint("/visits")
     )
 
     results.append(
-        test_endpoint("/nda/active")
+        check_endpoint("/nda/active")
     )
 
     results.append(
-        test_endpoint("/signatures")
+        check_endpoint("/signatures")
     )
 
     print()
