@@ -1,6 +1,6 @@
 # --------------------------------
 # Visitor Management System
-# Version 0.1.2
+# Version 0.1.4
 # File: nda_repository.py
 # Copyright: BigJ @2026
 # --------------------------------
@@ -11,7 +11,7 @@ from packages.database.db_utils import get_connection
 
 class NdaRepository:
 
-    def get_active(self):
+    def get_active(self, language_code="fi"):
 
         conn = get_connection()
 
@@ -22,13 +22,16 @@ class NdaRepository:
             cur.execute("""
                 SELECT
                     id,
-                    version_number,
+                    version,
+                    language_code,
                     title,
-                    document_text
-                FROM nda_versions
-                WHERE is_active = TRUE
+                    content
+                FROM nda_documents
+                WHERE active = TRUE
+                    AND language_code = %s
+                ORDER BY created_at DESC
                 LIMIT 1
-            """)
+            """, (language_code,))
 
             return cur.fetchone()
 
@@ -46,7 +49,7 @@ class NdaRepository:
 
             cur.execute("""
                 SELECT COUNT(*)
-                FROM nda_versions
+                FROM nda_documents
             """)
 
             return cur.fetchone()[0]

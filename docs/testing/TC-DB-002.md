@@ -1,33 +1,33 @@
 <!--
 --------------------------------
 Visitor Management System
-Version 0.1.2
+Version 0.1.4
 File: TC-DB-002.md
 Copyright: BigJ @2026
 --------------------------------
--->
-
--->
-
 -->
 
 # TC-DB-002
 
 ## Title
 
-Schema Validation
+Database schema validation
 
 ## Requirement
 
 TR-DB-002
 
-## Automated Test
+## Automated test
 
-backend/tests/test_schema.py
+`test_automation/backend/test_schema.py`
 
 ## Execution
 
-python -m backend.tests.test_schema
+From `test_automation/`:
+
+```powershell
+python -m pytest -c pytest.ini backend/test_schema.py
+```
 
 ## Purpose
 
@@ -38,6 +38,7 @@ Verify required tables exist.
 - hosts
 - visitors
 - nda_versions
+- nda_documents
 - visits
 - signatures
 - notifications
@@ -49,4 +50,5 @@ All required tables found.
 
 ## Result
 
-PASS
+PASS — verified 2026-11-29. The check requires both the legacy
+`nda_versions` table and the localized `nda_documents` table.

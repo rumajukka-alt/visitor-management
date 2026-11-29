@@ -1,14 +1,10 @@
 <!--
 --------------------------------
 Visitor Management System
-Version 0.1.2
+Version 0.1.4
 File: TC-SVC-001.md
 Copyright: BigJ @2026
 --------------------------------
--->
-
--->
-
 -->
 
 # TC-SVC-001
@@ -19,24 +15,29 @@ Service Layer Validation
 
 ## Requirement
 
-TR-SVC-001
+TR-VIS-002, TR-NDA-001
 
-## Automated Test
+## Automated test
 
-backend/tests/test_services.py
+`test_automation/backend/test_services.py`
 
 ## Execution
 
-python -m backend.tests.test_services
+From `test_automation/`:
+
+```powershell
+python -m pytest -c pytest.ini backend/test_services.py
+```
 
 ## Purpose
 
-Verify Service Layer can access repositories and business data.
+Verify service methods can read the visitor, host, visit, signature, and active
+NDA data through their repositories.
 
 ## Expected Result
 
-All services return valid data.
+Service counts match repository counts, and an active NDA is returned.
 
 ## Result
 
-NOT RUN
+PASS — verified 2026-11-29 as part of the backend suite.

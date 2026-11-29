@@ -1,119 +1,185 @@
 // --------------------------------
 // Visitor Management System
-// Version 0.1.2
+// Version 0.1.4
 // File: VisitorInfoPage.jsx
 // Copyright: BigJ @2026
 // --------------------------------
 
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-
+import KioskLayout from "../components/KioskLayout";
 import api from "../services/api";
+import { getLanguage, translate } from "../services/language";
+import { getRegistration, saveRegistration } from "../services/registration";
 
 export default function VisitorInfoPage() {
-
     const navigate = useNavigate();
-
+    const language = getLanguage();
+    const savedRegistration = getRegistration();
     const [hosts, setHosts] = useState([]);
-
     const [form, setForm] = useState({
-        firstName: "",
-        lastName: "",
-        company: "",
-        email: "",
-        host: ""
+        name: savedRegistration?.name ?? "",
+        company: savedRegistration?.company ?? "",
+        email: savedRegistration?.email ?? "",
+        hostId: savedRegistration?.hostId ?? "",
     });
+    const [activeField, setActiveField] = useState("name");
+    const [hostsLoading, setHostsLoading] = useState(true);
+    const [hostsError, setHostsError] = useState("");
 
     useEffect(() => {
-
         api.get("/hosts")
-            .then(response => {
-                setHosts(response.data);
-            });
+            .then(({ data }) => {
+                if (!Array.isArray(data)) {
+                    throw new Error("The hosts response has an unexpected format.");
+                }
+                setHosts(data);
+            })
+            .catch((error) => {
+                console.error("Could not load hosts.", error);
+                setHostsError(`${translate(language, "hostsError")}: ${error.message}`);
+            })
+            .finally(() => setHostsLoading(false));
+    }, [language]);
 
-    }, []);
+    function updateField(event) {
+        const { name, value } = event.target;
+        setForm((current) => ({ ...current, [name]: value }));
+    }
 
-    function continueNext() {
+    function addKey(key) {
+        setForm((current) => ({
+            ...current,
+            [activeField]: key === "space"
+                ? `${current[activeField]} `
+                : key === "backspace"
+                    ? current[activeField].slice(0, -1)
+                    : `${current[activeField]}${key}`,
+        }));
+    }
 
-        sessionStorage.setItem(
-            "visitor",
-            JSON.stringify(form)
-        );
+    function continueNext(event) {
+        event.preventDefault();
+        const selectedHost = hosts.find((host) => String(host[0]) === form.hostId);
+        if (!selectedHost) {
+            return;
+        }
 
+        const [firstName, ...lastName] = form.name.trim().split(/\s+/);
+        saveRegistration({
+            name: form.name.trim(),
+            firstName,
+            lastName: lastName.join(" "),
+            company: form.company.trim(),
+            email: form.email.trim(),
+            hostId: form.hostId,
+            hostName: `${selectedHost[2]} ${selectedHost[3]}`.trim(),
+        });
+        sessionStorage.removeItem("nda-accepted");
         navigate("/nda");
     }
 
     return (
-        <div>
-
-            <h1>Visitor Information</h1>
-
-            <input
-                placeholder="First Name"
-                onChange={e =>
-                    setForm({
-                        ...form,
-                        firstName: e.target.value
-                    })
-                }
-            />
-
-            <input
-                placeholder="Last Name"
-                onChange={e =>
-                    setForm({
-                        ...form,
-                        lastName: e.target.value
-                    })
-                }
-            />
-
-            <input
-                placeholder="Company"
-                onChange={e =>
-                    setForm({
-                        ...form,
-                        company: e.target.value
-                    })
-                }
-            />
-
-            <input
-                placeholder="Email"
-                onChange={e =>
-                    setForm({
-                        ...form,
-                        email: e.target.value
-                    })
-                }
-            />
-
-            <select
-                onChange={e =>
-                    setForm({
-                        ...form,
-                        host: e.target.value
-                    })
-                }
-            >
-                <option>Select Host</option>
-
-                {hosts.map(host => (
-
-                    <option
-                        key={host[0]}
-                        value={host[0]}
+        <KioskLayout
+            language={language}
+            onSubmit={continueNext}
+            step={2}
+            footer={
+                <>
+                    <button className="kiosk-button kiosk-button-secondary" onClick={() => navigate("/")} type="button">
+                        {translate(language, "back")}
+                    </button>
+                    <button className="kiosk-button kiosk-button-primary" disabled={hostsLoading || hosts.length === 0} type="submit">
+                        {translate(language, "continue")}
+                    </button>
+                </>
+            }
+        >
+            <div className="page-heading">
+                <p className="page-step">{translate(language, "step")} 1 / 4</p>
+                <h1>{translate(language, "visitorTitle")}</h1>
+            </div>
+            <div className="visitor-form-grid">
+                <label className="kiosk-field">
+                    <span>{translate(language, "name")}</span>
+                    <input
+                        autoComplete="name"
+                        autoFocus
+                        name="name"
+                        onChange={updateField}
+                        onFocus={() => setActiveField("name")}
+                        placeholder="Matti Meikäläinen"
+                        required
+                        value={form.name}
+                    />
+                </label>
+                <label className="kiosk-field">
+                    <span>{translate(language, "company")}</span>
+                    <input
+                        autoComplete="organization"
+                        name="company"
+                        onChange={updateField}
+                        onFocus={() => setActiveField("company")}
+                        placeholder="Toimittaja Oy"
+                        required
+                        value={form.company}
+                    />
+                </label>
+                <label className="kiosk-field">
+                    <span>{translate(language, "email")}</span>
+                    <input
+                        autoComplete="email"
+                        name="email"
+                        onChange={updateField}
+                        onFocus={() => setActiveField("email")}
+                        placeholder="nimi@yritys.fi"
+                        required
+                        type="email"
+                        value={form.email}
+                    />
+                </label>
+                <label className="kiosk-field">
+                    <span>{translate(language, "meet")}</span>
+                    <select
+                        name="hostId"
+                        onChange={updateField}
+                        onFocus={() => setActiveField("hostId")}
+                        required
+                        value={form.hostId}
                     >
-                        {host[2]} {host[3]}
-                    </option>
-
-                ))}
-            </select>
-
-            <button onClick={continueNext}>
-                Continue
-            </button>
-
-        </div>
+                        <option value="">{translate(language, "chooseHost")}</option>
+                        {hosts.map((host) => (
+                            <option key={host[0]} value={String(host[0])}>
+                                {host[2]} {host[3]}
+                            </option>
+                        ))}
+                    </select>
+                </label>
+            </div>
+            {hostsLoading && <p className="form-message" role="status">{translate(language, "loadingHosts")}</p>}
+            {hostsError && <p className="form-message form-message-error" role="alert">{hostsError}</p>}
+            {!hostsLoading && !hostsError && hosts.length === 0 && (
+                <p className="form-message form-message-error" role="alert">{translate(language, "noHosts")}</p>
+            )}
+            {activeField !== "hostId" && (
+                <div className="screen-keyboard" aria-label={translate(language, "keyboard")}>
+                    {["qwertyuiop", "asdfghjkl", "zxcvbnm"].map((row) => (
+                        <div className="keyboard-row" key={row}>
+                            {[...row].map((key) => (
+                                <button key={key} onClick={() => addKey(key)} type="button">{key}</button>
+                            ))}
+                            {row === "zxcvbnm" && (
+                                <button aria-label="Backspace" onClick={() => addKey("backspace")} type="button">⌫</button>
+                            )}
+                        </div>
+                    ))}
+                    <div className="keyboard-row keyboard-row-last">
+                        <button className="keyboard-space" onClick={() => addKey("space")} type="button">
+                            {translate(language, "space")}
+                        </button>
+                    </div>
+                </div>
+            )}
+        </KioskLayout>
     );
 }

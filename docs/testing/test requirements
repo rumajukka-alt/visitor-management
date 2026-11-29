@@ -1,56 +1,133 @@
-# Visitor Management System
+# Visitor Management System — Test Requirements
 
-## Test Requirements
+This document records expected behavior and whether the current application
+implements and verifies it. "Not implemented" requirements are product
+expectations, not capabilities of the current release.
 
-### Database
+## Database
 
-#### TR-DB-001
-Application shall establish a connection to PostgreSQL.
+### TR-DB-001 — Database connectivity
+The backend shall be able to connect to PostgreSQL.
 
-#### TR-DB-002
-Required schema shall exist in the database.
+**Status:** Implemented and checked by `test_db_connection.py`.
 
-#### TR-DB-003
-CRUD operations shall be supported for visitors.
+### TR-DB-002 — Required schema
+The database shall contain the tables required by the backend and current
+schema checks: `hosts`, `visitors`, `nda_versions`, `nda_documents`, `visits`,
+`signatures`, `notifications`, and `audit_log`.
 
----
+**Status:** Checked by `test_schema.py`. The Docker initializer currently
+creates `nda_versions` but does not apply the localized `nda_documents`
+schema.
 
-### Visitor Management
+### TR-DB-003 — Visitor CRUD at the database layer
+The database shall support creating, reading, updating, and deleting visitor
+rows.
 
-#### TR-VIS-001
-Visitor information can be created.
+**Status:** Checked by `test_visitor_crud.py` using direct SQL in a rolled-back
+transaction. This does not demonstrate CRUD through the application or API.
 
-#### TR-VIS-002
+### TR-DB-004 — Test data
+The test database shall contain at least five hosts, visitors, visits, and
+signatures.
+
+**Status:** Checked by `test_seed_data.py`. The current
+`database/seeds/seed_test_data.sql` inserts hosts, visitors, and visits but
+does not insert signatures.
+
+## Visitor management
+
+### TR-VIS-001 — Create visitor
+Visitor information can be created through the application.
+
+**Status:** Not implemented. There is no visitor write endpoint or kiosk
+submission to the backend.
+
+### TR-VIS-002 — Retrieve visitors
 Visitor information can be retrieved.
 
-#### TR-VIS-003
-Visitor information can be updated.
+**Status:** Implemented as `GET /visitors`; the kiosk host portal list consumes
+this endpoint.
 
-#### TR-VIS-004
-Visitor information can be deleted.
+### TR-VIS-003 — Update visitor
+Visitor information can be updated through the application.
 
----
+**Status:** Not implemented. The database CRUD test performs direct SQL only.
 
-### NDA
+### TR-VIS-004 — Delete visitor
+Visitor information can be deleted through the application.
 
-#### TR-NDA-001
-Active NDA version shall be retrievable.
+**Status:** Not implemented. The database CRUD test performs direct SQL only.
 
-#### TR-NDA-002
-Visitor shall accept NDA before signing.
+## NDA
 
-#### TR-NDA-003
-Accepted NDA version shall be stored permanently.
+### TR-NDA-001 — Retrieve active NDA
+The kiosk can retrieve active NDA content in the selected language.
 
----
+**Status:** Implemented via `GET /nda/active?language_code=fi|en|sv`; the API
+defaults to Finnish. The kiosk test mocks the endpoint and does not verify the
+live database query.
 
-### Signature
+### TR-NDA-002 — Acceptance before signing
+The visitor must accept the NDA before reaching the signature screen.
 
-#### TR-SIG-001
-Visitor signature shall be stored.
+**Status:** Implemented with a browser-session acceptance flag and a route
+guard. The end-to-end test checks that the visitor cannot continue before
+checking the acceptance box.
 
-#### TR-SIG-002
-Signature shall be linked to a visit.
+### TR-NDA-003 — Persist accepted NDA version
+The accepted NDA version shall be stored permanently with the visit.
 
-#### TR-SIG-003
-Signature timestamp shall be recorded.
+**Status:** Not implemented. NDA acceptance is stored only in browser
+`sessionStorage`; kiosk registration is not submitted to the backend.
+
+## Signature
+
+### TR-SIG-001 — Persist signature
+The visitor's signature shall be stored permanently.
+
+**Status:** Not implemented by the kiosk. The drawn signature is stored in
+browser `sessionStorage`.
+
+### TR-SIG-002 — Link signature to visit
+The stored signature shall be linked to a visit.
+
+**Status:** Not implemented by the kiosk. The database schema has a signature
+to visit relation, but the kiosk does not create either record.
+
+### TR-SIG-003 — Record signature timestamp
+The signature timestamp shall be stored with the signature.
+
+**Status:** The kiosk creates a timestamp in browser session data; persistent
+database storage is not implemented.
+
+## Visitor kiosk
+
+### TR-KIOSK-001 — Visitor details required
+Visitor details and a selected host are required before continuing.
+
+**Status:** Implemented and exercised by the kiosk end-to-end test.
+
+### TR-KIOSK-002 — NDA acceptance required
+The active NDA must be accepted before opening the signature screen.
+
+**Status:** Implemented; the test checks the continue button is disabled until
+the NDA checkbox is accepted.
+
+### TR-KIOSK-003 — Non-empty signature required
+A non-empty signature is required before completing registration.
+
+**Status:** Implemented and exercised by the kiosk end-to-end test.
+
+### TR-KIOSK-004 — Show API failures
+Host and NDA loading errors shall be shown and prevent progress through the
+affected step.
+
+**Status:** Implemented in the kiosk. The current end-to-end test exercises a
+host API failure only; NDA failure behavior is not covered by that test.
+
+### TR-KIOSK-005 — Show completed visitor and host
+After signing, the completion screen shall show the visitor and selected host.
+
+**Status:** Implemented and exercised by the kiosk end-to-end test. This is a
+browser confirmation, not evidence that the data was persisted by the backend.

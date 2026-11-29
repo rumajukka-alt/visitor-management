@@ -1,14 +1,10 @@
 <!--
 --------------------------------
 Visitor Management System
-Version 0.1.2
+Version 0.1.4
 File: TC-DB-004.md
 Copyright: BigJ @2026
 --------------------------------
--->
-
--->
-
 -->
 
 # TC-DB-004
@@ -19,29 +15,30 @@ Seed Data Validation
 
 ## Requirement
 
-TR-DB-003
+TR-DB-004
 
-## Automated Test
+## Automated test
 
-backend/tests/test_seed_data.py
+`test_automation/backend/test_seed_data.py`
 
 ## Execution
 
-python -m backend.tests.test_seed_data
+From `test_automation/`:
+
+```powershell
+python -m pytest -c pytest.ini backend/test_seed_data.py
+```
 
 ## Purpose
 
-Verify that the test database contains the required seed data for
-integration, system, and user interface testing.
-
-Verify that all mandatory business entities have been successfully
-created and linked together.
+Verify the test database has minimum row counts for the entities used by
+integration tests. This test checks row counts only; it does not verify
+relationships or data content.
 
 ## Preconditions
 
 - Database schema deployed
-- Seed script executed successfully
-- Active NDA version exists
+- Test records loaded
 
 ## Validation Rules
 
@@ -54,14 +51,10 @@ The following minimum data shall exist:
 
 ## Expected Result
 
-All required seed records exist in the database.
+Each listed table contains at least five rows. Note:
+`database/seeds/seed_test_data.sql` inserts hosts, visitors, and visits but
+does not create signatures, so additional signature fixtures are required.
 
-Expected output:
+## Result
 
-```text
-[PASS] hosts: 5
-[PASS] visitors: 5
-[PASS] visits: 5
-[PASS] signatures: 5
-
-TC-DB-004 PASS
+PASS — verified 2026-11-29 against the configured database.

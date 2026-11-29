@@ -1,6 +1,6 @@
 # --------------------------------
 # Visitor Management System
-# Version 0.1.2
+# Version 0.1.4
 # File: test_repositories.py
 # Copyright: BigJ @2026
 # --------------------------------
@@ -8,6 +8,8 @@
 
 import sys
 from pathlib import Path
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -18,28 +20,19 @@ from packages.database.visit_repository import VisitRepository
 from packages.database.nda_repository import NdaRepository
 from packages.database.signature_repository import SignatureRepository
 
+pytestmark = pytest.mark.integration
+
 
 def test_repositories():
-
-    print()
-    print("Repository Validation")
-    print("---------------------")
-
     visitors = VisitorRepository()
     hosts = HostRepository()
     visits = VisitRepository()
     nda = NdaRepository()
     signatures = SignatureRepository()
 
-    print(f"[PASS] Visitors   : {visitors.count()}")
-    print(f"[PASS] Hosts      : {hosts.count()}")
-    print(f"[PASS] Visits     : {visits.count()}")
-    print(f"[PASS] Signatures : {signatures.count()}")
-    print(f"[PASS] NDA        : {nda.count()}")
-
-    print()
-    print("TC-REP-001 PASS")
-
-
-if __name__ == "__main__":
-    test_repositories()
+    assert visitors.count() == len(visitors.get_all())
+    assert hosts.count() == len(hosts.get_all())
+    assert visits.count() == len(visits.get_all())
+    assert signatures.count() == len(signatures.get_all())
+    assert nda.count() > 0
+    assert nda.get_active() is not None

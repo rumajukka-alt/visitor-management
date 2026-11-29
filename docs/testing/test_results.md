@@ -1,33 +1,28 @@
 <!--
 --------------------------------
 Visitor Management System
-Version 0.1.2
+Version 0.1.4
 File: test_results.md
 Copyright: BigJ @2026
 --------------------------------
 -->
 
--->
-
--->
-
 # Test Results
 
-| Test Case | Python Test | Status |
-|------------|------------|----------|
-| TC-DB-001 | backend/tests/test_db_connection.py | PASS |
-| TC-DB-002 | backend/tests/test_schema.py | PASS |
-| TC-DB-003 | backend/tests/test_visitor_crud.py | PASS |
-| TC-DB-004 | backend/tests/test_seed_data.py | PASS |
+Last verified: 2026-11-29
 
+| Suite | Command / automation | Result |
+|---|---|---|
+| Backend integration suite | `python -m pytest -c pytest.ini backend` from `test_automation/` | PASS — 14 passed |
+| Visitor kiosk Playwright suite | `npm run test:kiosk` from `test_automation/` | PASS — 3 passed |
 
 ## Notes
 
-# Test Summary
+The backend suite was run with PostgreSQL available and the API running at
+`127.0.0.1:8000`. The kiosk suite used mocked host and NDA responses and did
+not require the live backend.
 
-TC-DB-001  PASS
-TC-DB-002  PASS
-TC-DB-003  PASS
-TC-DB-004  PASS
-
-Overall Status: PASS
+The full backend suite includes seven live HTTP checks; those checks fail if
+the API is not running. The kiosk registration and signature are held in
+browser `sessionStorage`; backend persistence and host notification are not
+implemented or tested by these suites.

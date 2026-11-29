@@ -1,6 +1,6 @@
 # --------------------------------
 # Visitor Management System
-# Version 0.1.2
+# Version 0.1.4
 # File: host_service.py
 # Copyright: BigJ @2026
 # --------------------------------

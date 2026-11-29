@@ -1,0 +1,15 @@
+{
+  "name": "visitor-management-test-automation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "npm run test:kiosk",
+    "test:kiosk": "playwright test",
+    "test:backend": "python -m pytest -c pytest.ini backend",
+    "test:all": "npm run test:backend && npm run test:kiosk",
+    "install:browsers": "playwright install chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1"
+  }
+}

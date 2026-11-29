@@ -1,51 +1,29 @@
 <!--
 --------------------------------
 Visitor Management System
-Version 0.1.2
+Version 0.1.4
 File: test_summary.md
 Copyright: BigJ @2026
 --------------------------------
--->
-
--->
-
 -->
 
 # Visitor Management System
 
 ## Test Summary
 
-### Database
+Last verified: 2026-11-29
 
-| Test Case | Status |
-|------------|---------|
-| TC-DB-001 | PASS |
-| TC-DB-002 | PASS |
-| TC-DB-003 | PASS |
-| TC-DB-004 | PASS |
-
-### Repository
-
-| Test Case | Status |
-|------------|---------|
-| TC-REP-001 | PASS |
-
-### Service Layer
-
-| Test Case | Status |
-|------------|---------|
-| TC-SVC-001 | PASS |
-
-### API
-
-| Test Case | Status |
-|------------|---------|
-| TC-API-001 | PASS |
+| Area | Status |
+|---|---|
+| Backend/database and live API integration | PASS — 14 tests |
+| Visitor kiosk end-to-end | PASS — 3 tests |
 
 ## Overall Result
 
-PASS
+PASS, when the documented prerequisites are running.
 
 ## System Status
 
-Backend MVP Ready
+The current suites pass with PostgreSQL, seeded test data, and the API
+available for backend checks. Kiosk tests run against mocked APIs. Visitor
+registration and signatures are not persisted by the backend.

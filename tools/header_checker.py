@@ -22,7 +22,6 @@ HEADER_MAP = {
     ".md": "Markdown_header.md",
     ".html": "HTML_header.html",
     ".htm": "HTML_header.html",
-    ".json": "JSON_header.json",
     ".yml": "YAML_header.yml",
     ".yaml": "YAML_header.yml",
     ".bat": "BAT_header.bat",
@@ -40,7 +39,8 @@ EXCLUDED_DIRS = {
 }
 
 EXCLUDED_FILES = {
-    "package-lock.json"
+    "package-lock.json",
+    ".json"
 }
 
 

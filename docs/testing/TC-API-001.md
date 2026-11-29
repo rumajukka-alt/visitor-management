@@ -1,14 +1,10 @@
 <!--
 --------------------------------
 Visitor Management System
-Version 0.1.2
+Version 0.1.4
 File: TC-API-001.md
 Copyright: BigJ @2026
 --------------------------------
--->
-
--->
-
 -->
 
 # TC-API-001
@@ -21,17 +17,22 @@ REST API Validation
 
 TR-API-001
 
-## Automated Test
+## Automated test
 
-backend/tests/test_api.py
+`test_automation/backend/test_api.py`
 
 ## Execution
 
-python -m backend.tests.test_api
+From `test_automation/` with the backend running:
+
+```powershell
+python -m pytest -c pytest.ini backend/test_api.py
+```
 
 ## Purpose
 
-Verify that all public API endpoints are reachable and return HTTP 200.
+Verify that each listed API URL is reachable and returns HTTP 200. This is a
+live HTTP check and does not start the backend itself.
 
 ## Expected Result
 
@@ -47,6 +48,14 @@ Endpoints:
 - /nda/active
 - /signatures
 
+The NDA query parameter is optional; the application defaults to Finnish.
+This test checks the default request only, not the language variants.
+
+## Preconditions
+
+- PostgreSQL is running and seeded
+- Backend API is available at `VISITOR_API_BASE_URL` or `http://127.0.0.1:8000`
+
 ## Result
 
-NOT RUN
+PASS — all seven URLs returned HTTP 200 on 2026-11-29 with the API running.

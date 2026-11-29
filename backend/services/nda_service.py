@@ -1,6 +1,6 @@
 # --------------------------------
 # Visitor Management System
-# Version 0.1.2
+# Version 0.1.4
 # File: nda_service.py
 # Copyright: BigJ @2026
 # --------------------------------
@@ -15,6 +15,6 @@ class NdaService:
 
         self.repository = NdaRepository()
 
-    def get_active_nda(self):
+    def get_active_nda(self, language_code="fi"):
 
-        return self.repository.get_active()
+        return self.repository.get_active(language_code)

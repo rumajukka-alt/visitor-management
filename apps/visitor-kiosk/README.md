@@ -1,29 +1,35 @@
 <!--
 --------------------------------
 Visitor Management System
-Version 0.1.2
+Version 0.1.4
 File: README.md
 Copyright: BigJ @2026
 --------------------------------
 -->
 
--->
+# Visitor kiosk
 
--->
+The kiosk is a React/Vite application served at <http://localhost:5173>.
+From the repository root, `start.bat` starts the kiosk, the host portal, and
+the local FastAPI backend. It does not start PostgreSQL.
 
-# React + Vite
+The five screens are implemented in `src/pages`: welcome, visitor details,
+NDA, signature, and completion. The kiosk supports Finnish, English, and
+Swedish. It loads hosts from `GET /hosts` and the selected-language agreement
+from `GET /nda/active?language_code=fi` (replace `fi` with `en` or `sv`).
+`visitor_kiosk_all_screens.html` is a static design reference, not the running
+application.
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Install dependencies and run the development server from this directory:
 
-Currently, two official plugins are available:
+```powershell
+npm install
+npm run dev
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Run `npm run build` to create a production build.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Visitor details, NDA acceptance, the signature image, and its timestamp are
+stored in browser `sessionStorage` only. The kiosk does not persist
+registrations or signatures through the backend. Automated browser tests are
+documented in `test_automation/README.md`.

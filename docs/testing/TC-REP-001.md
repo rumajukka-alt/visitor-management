@@ -1,44 +1,46 @@
 <!--
 --------------------------------
 Visitor Management System
-Version 0.1.2
+Version 0.1.4
 File: TC-REP-001.md
 Copyright: BigJ @2026
 --------------------------------
--->
-
--->
-
 -->
 
 # TC-REP-001
 
 ## Title
 
-Visitor Repository Validation
+Repository integration checks
 
 ## Requirement
 
-TR-REP-001
+TR-DB-001, TR-DB-002, TR-NDA-001, TR-VIS-002
 
-## Automated Test
+## Automated test
 
-backend/tests/test_visitor_repository.py
+`test_automation/backend/test_repositories.py`
 
 ## Execution
 
-python -m backend.tests.test_visitor_repository
+From `test_automation/`:
+
+```powershell
+python -m pytest -c pytest.ini backend/test_repositories.py
+```
 
 ## Purpose
 
-Verify VisitorRepository can access visitor data.
+Verify the visitor, host, visit, signature, and NDA repositories can access
+their configured data. The test checks repository counts against returned
+lists where supported and checks that an active NDA exists.
 
 ## Expected Result
 
-- Repository connection succeeds
-- Visitor count returned
-- Visitor list returned
+- Repository queries succeed.
+- Counts match list lengths where the test compares them.
+- An NDA row exists and an active NDA can be read.
 
 ## Result
 
-NOT RUN
+PASS — verified 2026-11-29 as part of the backend suite.

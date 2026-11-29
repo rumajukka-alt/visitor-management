@@ -1,53 +1,51 @@
 <!--
 --------------------------------
 Visitor Management System
-Version 0.1.2
+Version 0.1.4
 File: TC-DB-001.md
 Copyright: BigJ @2026
 --------------------------------
 -->
 
--->
-
--->
-
 # TC-DB-001
 
 ## Title
-
-Database Connectivity Test
+PostgreSQL connectivity
 
 ## Requirement
 
 TR-DB-001
 
-## Automated Test
+## Automated test
 
-backend/tests/test_db_connection.py
+`test_automation/backend/test_db_connection.py`
 
 ## Execution
 
-python -m backend.tests.test_db_connection
+From `test_automation/`:
+
+```powershell
+python -m pytest -c pytest.ini backend/test_db_connection.py
+```
 
 ## Purpose
 
-Verify that PostgreSQL database can be reached.
+Verify that the backend can connect to PostgreSQL and read the server version.
 
 ## Preconditions
 
-- PostgreSQL running
-- .env configured
+- PostgreSQL is running.
+- Repository-root `.env` contains valid database connection settings.
 
 ## Procedure
 
-1. Open database connection.
-2. Execute SELECT version().
-3. Verify response.
+The test opens a connection, executes `SELECT version()`, checks for a
+PostgreSQL response, and closes the connection.
 
 ## Expected Result
 
-Connection established successfully.
+The connection succeeds and the query returns a PostgreSQL version string.
 
 ## Result
 
-PASS
+PASS — verified 2026-11-29 as part of the backend suite.

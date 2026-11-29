@@ -1,55 +1,64 @@
 <!--
 --------------------------------
 Visitor Management System
-Version 0.1.2
+Version 0.1.4
 File: test_plan.md
 Copyright: BigJ @2026
 --------------------------------
 -->
 
--->
-
--->
-
 # Test Plan
 
-## Automated Test Suite
+Version: 0.1.4
 
-| Test Case | Script |
-|------------|----------|
-| TC-DB-001 | backend/tests/test_db_connection.py |
-| TC-DB-002 | backend/tests/test_schema.py |
-| TC-DB-003 | backend/tests/test_visitor_crud.py |
+## Test organization
 
-## Objective
+Automated tests are in `test_automation/`:
 
-Verify functionality of the Visitor Management System.
+- `backend/` contains PostgreSQL integration checks, repository/service checks,
+  and live HTTP endpoint checks.
+- `visitor-kiosk/` contains Playwright end-to-end tests with mocked APIs.
+- `pytest.ini`, `package.json`, and `README.md` in that directory define test
+  configuration, commands, and prerequisites.
+
+Case descriptions are in `docs/testing/`.
+
+## Automated coverage
+
+| Test Case | Automation |
+|---|---|
+| TC-DB-001 – DB connection | `test_automation/backend/test_db_connection.py` |
+| TC-DB-002 – DB schema | `test_automation/backend/test_schema.py` |
+| TC-DB-003 – Direct SQL visitor CRUD | `test_automation/backend/test_visitor_crud.py` |
+| TC-DB-004 – Seed data counts | `test_automation/backend/test_seed_data.py` |
+| TC-REP-001 – Repository checks | `test_automation/backend/test_repositories.py` |
+| TC-SVC-001 – Service checks | `test_automation/backend/test_services.py` |
+| TC-API-001 – API endpoints | `test_automation/backend/test_api.py` |
+| TC-KIOSK-001 – Visitor kiosk flow | `test_automation/visitor-kiosk/kiosk.spec.js` |
 
 ## Scope
 
-- Database connectivity
-- Schema validation
-- CRUD operations
-- NDA workflow
-- Visitor workflow
-- Signature workflow
+- PostgreSQL connectivity, required tables, direct SQL visitor CRUD, and
+  minimum test-data counts
+- Repository and service reads, plus HTTP 200 checks for seven API URLs
+- Kiosk visitor details, host selection, NDA acceptance, signature validation,
+  completion, and one host-API failure case
+- Redirects that prevent opening the signature screen without registration or
+  NDA acceptance
 
-## Test Levels
+## Test levels
 
-### Unit Testing
+- Integration: backend/database and live API tests. API tests require a
+  running backend; database tests require PostgreSQL and suitable test data.
+- End-to-end: Playwright tests against the kiosk with mocked host and NDA
+  responses.
 
-Repository tests
+## Test environment
 
-### Integration Testing
-
-Database integration tests
-
-### System Testing
-
-End-to-end workflow validation
-
-## Test Environment
-
-Database: PostgreSQL
-Backend: Python
-Operating System: Windows 11
+- PostgreSQL, database fixtures, and a backend API at `127.0.0.1:8000` are
+  required for the full backend suite.
+- Chromium is required for `test:kiosk`.
+- Kiosk tests mock host and NDA responses; they do not require the live
+  backend or database.
+- See `test_automation/README.md` for setup commands and current limitations of
+  the SQL seed script.
