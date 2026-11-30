@@ -1,6 +1,6 @@
 # --------------------------------
 # Visitor Management System
-# Version 0.1.4
+# Version 0.1.5
 # File: visit_service.py
 # Copyright: BigJ @2026
 # --------------------------------
@@ -18,6 +18,10 @@ class VisitService:
     def get_visits(self):
 
         return self.repository.get_all()
+
+    def check_in_visitor(self, **check_in):
+
+        return self.repository.create_check_in(**check_in)
 
     def get_visit_count(self):
 

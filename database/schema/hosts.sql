@@ -1,6 +1,6 @@
 -- --------------------------------
 -- Visitor Management System
--- Version 0.1.4
+-- Version 0.1.5
 -- File: hosts.sql
 -- Copyright: BigJ @2026
 -- --------------------------------

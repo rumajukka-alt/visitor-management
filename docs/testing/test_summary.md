@@ -1,7 +1,7 @@
 <!--
 --------------------------------
 Visitor Management System
-Version 0.1.4
+Version 0.1.5
 File: test_summary.md
 Copyright: BigJ @2026
 --------------------------------
@@ -11,19 +11,24 @@ Copyright: BigJ @2026
 
 ## Test Summary
 
-Last verified: 2026-11-29
+Last verified: 2026-11-30
 
 | Area | Status |
 |---|---|
-| Backend/database and live API integration | PASS — 14 tests |
-| Visitor kiosk end-to-end | PASS — 3 tests |
+| Check-in repository Unicode parameter test | PASS — 1 test |
+| Visitor kiosk end-to-end | PASS — 4 tests |
+| Visitor kiosk and host portal builds | PASS |
+| Docker Compose configuration | PASS |
+| Full PostgreSQL/backend integration suite | NOT RUN in this verification |
 
 ## Overall Result
 
-PASS, when the documented prerequisites are running.
+The targeted tests and both frontend builds passed. Live PostgreSQL persistence
+and the full backend integration suite still require verification against a
+configured database and running API.
 
 ## System Status
 
-The current suites pass with PostgreSQL, seeded test data, and the API
-available for backend checks. Kiosk tests run against mocked APIs. Visitor
-registration and signatures are not persisted by the backend.
+In version 0.1.5 the kiosk submits visitor details, the accepted NDA document,
+and signature to the backend. The kiosk completion screen follows a successful
+response; live database persistence was not exercised in this verification.

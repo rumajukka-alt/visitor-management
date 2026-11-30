@@ -1,7 +1,7 @@
 <!--
 --------------------------------
 Visitor Management System
-Version 0.1.4
+Version 0.1.5
 File: TC-API-001.md
 Copyright: BigJ @2026
 --------------------------------
@@ -11,7 +11,7 @@ Copyright: BigJ @2026
 
 ## Title
 
-REST API Validation
+REST API GET endpoint validation
 
 ## Requirement
 
@@ -31,8 +31,9 @@ python -m pytest -c pytest.ini backend/test_api.py
 
 ## Purpose
 
-Verify that each listed API URL is reachable and returns HTTP 200. This is a
-live HTTP check and does not start the backend itself.
+Verify that each listed GET URL is reachable and returns HTTP 200. This is a
+live HTTP check and does not start the backend itself. It does not exercise the
+check-in write endpoint; see [TC-API-002](./TC-API-002.md).
 
 ## Expected Result
 

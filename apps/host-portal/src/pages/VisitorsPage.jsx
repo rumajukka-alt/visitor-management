@@ -1,6 +1,6 @@
 // --------------------------------
 // Visitor Management System
-// Version 0.1.4
+// Version 0.1.5
 // File: VisitorsPage.jsx
 // Copyright: BigJ @2026
 // --------------------------------
@@ -12,13 +12,14 @@ export default function VisitorsPage() {
     const [visitors, setVisitors] = useState([]);
 
     useEffect(() => {
-        axios.get("http://localhost:8000/visitors")
+        axios
+            .get("http://localhost:8000/visitors")
             .then((response) => {
-                console.log(response.data);
+                console.log("Visitors:", response.data);
                 setVisitors(response.data);
             })
             .catch((error) => {
-                console.error(error);
+                console.error("API error:", error);
             });
     }, []);
 

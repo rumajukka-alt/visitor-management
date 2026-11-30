@@ -1,7 +1,7 @@
 <!--
 --------------------------------
 Visitor Management System
-Version 0.1.4
+Version 0.1.5
 File: README.md
 Copyright: BigJ @2026
 --------------------------------
@@ -27,20 +27,23 @@ npm ci
 npm run install:browsers
 ```
 
-Run the three Playwright tests:
+Run the four Playwright tests:
 
 ```powershell
 npm run test:kiosk
 ```
 
-Playwright starts the kiosk Vite server and mocks the hosts and NDA endpoints.
-These tests do not require PostgreSQL or a running backend.
+Playwright starts the kiosk Vite server and mocks the hosts, NDA, and check-in
+endpoints. These tests verify the submitted Unicode name and check-in payload,
+as well as the behavior when check-in fails. They do not require PostgreSQL or
+a running backend.
 
 ## Backend tests
 
-Install the Python test dependencies from the repository root:
+Install the backend and test dependencies from the repository root:
 
 ```powershell
+python -m pip install -r requirements.txt
 python -m pip install -r test_automation/requirements.txt
 ```
 
@@ -70,6 +73,15 @@ Then run the backend suite from this directory:
 ```powershell
 npm run test:backend
 ```
+
+The check-in repository unit test can run without PostgreSQL:
+
+```powershell
+python -m pytest -q backend/test_visitor_check_in.py
+```
+
+It verifies that non-ASCII visitor fields are passed as bound SQL parameters.
+It does not replace a live PostgreSQL integration test.
 
 `npm run test:all` runs the backend suite first and then the kiosk suite, so all
 backend prerequisites must be running.

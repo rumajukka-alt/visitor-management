@@ -4,6 +4,8 @@ This document records expected behavior and whether the current application
 implements and verifies it. "Not implemented" requirements are product
 expectations, not capabilities of the current release.
 
+Version: 0.1.5
+
 ## Database
 
 ### TR-DB-001 — Database connectivity
@@ -16,9 +18,9 @@ The database shall contain the tables required by the backend and current
 schema checks: `hosts`, `visitors`, `nda_versions`, `nda_documents`, `visits`,
 `signatures`, `notifications`, and `audit_log`.
 
-**Status:** Checked by `test_schema.py`. The Docker initializer currently
-creates `nda_versions` but does not apply the localized `nda_documents`
-schema.
+**Status:** Checked by `test_schema.py`. New Docker databases initialize both
+`nda_versions` and localized `nda_documents`; existing databases need the
+version 0.1.5 migration and, if missing, the localized NDA schema and seed.
 
 ### TR-DB-003 — Visitor CRUD at the database layer
 The database shall support creating, reading, updating, and deleting visitor
@@ -40,8 +42,9 @@ does not insert signatures.
 ### TR-VIS-001 — Create visitor
 Visitor information can be created through the application.
 
-**Status:** Not implemented. There is no visitor write endpoint or kiosk
-submission to the backend.
+**Status:** Implemented through `POST /visits/check-in`. The kiosk submits the
+visitor when the visitor completes the NDA and signature steps. See
+`docs/api/check-in.md`.
 
 ### TR-VIS-002 — Retrieve visitors
 Visitor information can be retrieved.
@@ -58,6 +61,14 @@ Visitor information can be updated through the application.
 Visitor information can be deleted through the application.
 
 **Status:** Not implemented. The database CRUD test performs direct SQL only.
+
+### TR-VIS-005 — Unicode visitor names
+Visitor names and other text fields containing non-ASCII characters shall be
+stored without SQL encoding errors or character corruption.
+
+**Status:** PostgreSQL connections request UTF-8 and visitor fields use bound
+SQL parameters. A repository unit test checks Unicode parameter values; live
+PostgreSQL persistence still requires integration verification.
 
 ## NDA
 
@@ -78,28 +89,30 @@ checking the acceptance box.
 ### TR-NDA-003 — Persist accepted NDA version
 The accepted NDA version shall be stored permanently with the visit.
 
-**Status:** Not implemented. NDA acceptance is stored only in browser
-`sessionStorage`; kiosk registration is not submitted to the backend.
+**Status:** Implemented. The kiosk sends the active localized document ID and
+the backend stores it on the visit in `nda_document_id`. The visit also
+references the active legacy `nda_versions` row for schema compatibility.
 
 ## Signature
 
 ### TR-SIG-001 — Persist signature
 The visitor's signature shall be stored permanently.
 
-**Status:** Not implemented by the kiosk. The drawn signature is stored in
-browser `sessionStorage`.
+**Status:** Implemented. The kiosk sends the drawn signature to the backend,
+which stores it in `signatures.signature_data` as part of the check-in
+transaction.
 
 ### TR-SIG-002 — Link signature to visit
 The stored signature shall be linked to a visit.
 
-**Status:** Not implemented by the kiosk. The database schema has a signature
-to visit relation, but the kiosk does not create either record.
+**Status:** Implemented. The backend creates a visit and links its signature
+to that visit in the same transaction.
 
 ### TR-SIG-003 — Record signature timestamp
 The signature timestamp shall be stored with the signature.
 
-**Status:** The kiosk creates a timestamp in browser session data; persistent
-database storage is not implemented.
+**Status:** Implemented. The backend records `signed_at` using the database
+server's current time.
 
 ## Visitor kiosk
 
@@ -123,11 +136,12 @@ A non-empty signature is required before completing registration.
 Host and NDA loading errors shall be shown and prevent progress through the
 affected step.
 
-**Status:** Implemented in the kiosk. The current end-to-end test exercises a
-host API failure only; NDA failure behavior is not covered by that test.
+**Status:** Implemented in the kiosk. Browser tests exercise host API failure
+and check-in failure. NDA API failure behavior is not covered by that test.
 
 ### TR-KIOSK-005 — Show completed visitor and host
 After signing, the completion screen shall show the visitor and selected host.
 
-**Status:** Implemented and exercised by the kiosk end-to-end test. This is a
-browser confirmation, not evidence that the data was persisted by the backend.
+**Status:** Implemented and exercised by the kiosk end-to-end test. The browser
+test mocks the check-in response and does not verify persistence in a live
+database.

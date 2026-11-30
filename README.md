@@ -1,7 +1,7 @@
 <!--
 --------------------------------
 Visitor Management System
-Version 0.1.4
+Version 0.1.5
 File: README.md
 Copyright: BigJ @2026
 --------------------------------
@@ -9,7 +9,7 @@ Copyright: BigJ @2026
 
 # Visitor Management System
 
-Version: 0.1.4
+Version: 0.1.5
 
 This repository contains a visitor kiosk, a basic host portal, a FastAPI
 backend, and a PostgreSQL database.
@@ -20,12 +20,12 @@ backend, and a PostgreSQL database.
 |---|---|---|
 | Visitor kiosk | <http://localhost:5173> | Multilingual visitor form, host selection, NDA review and acceptance, signature capture, and completion screen |
 | Host portal | <http://localhost:5174> | Basic visitor list; dashboard and visitor details are placeholders |
-| Backend API | <http://localhost:8000/docs> | Read-only visitor, host, visit, NDA, and signature endpoints |
+| Backend API | <http://localhost:8000/docs> | Visitor check-in and read-only visitor, host, visit, NDA, and signature endpoints |
 | PostgreSQL | `localhost:5432` | Visitor-management data |
 
-The kiosk stores visitor details, NDA acceptance, and the signature image in
-browser `sessionStorage`. It does not submit registrations or signatures to the
-backend. The host portal reads the visitor list from the API.
+The kiosk sends the visitor details, accepted localized NDA, and signature to
+the backend when the visitor completes registration. The backend stores the
+visitor, checked-in visit, and signature together in PostgreSQL.
 
 ## Local setup
 
@@ -46,17 +46,20 @@ the PostgreSQL `psql` command-line client (or another SQL client).
    Set-Location ../..
    ```
 
-4. Apply the localized NDA schema and seed. The current Docker PostgreSQL
-   initializer creates the legacy `nda_versions` table but does not apply the
-   localized `nda_documents` schema required by the kiosk:
+4. For an existing database, make sure the localized NDA table and documents
+   are installed. If they are not, apply the schema and seed once; then apply
+   the migration that links accepted NDA documents to visits:
 
    ```powershell
-   psql -h localhost -U postgres -d Visitor_Management -f database/schema/NDA.sql
-   psql -h localhost -U postgres -d Visitor_Management -f database/seeds/NDA_default.sql
+   psql -h localhost -U postgres -d Visitor_Management -f database/migrations/001_add_nda_document_to_visits.sql
    ```
 
-   The Docker initializer runs only when PostgreSQL creates a new data volume.
-   For an existing database, apply the SQL files explicitly as above.
+   If the localized table/documents are missing, run
+   `database/schema/NDA.sql` and `database/seeds/NDA_default.sql` before the
+   migration. New Docker databases create the localized NDA schema, seeds, and
+   UTF-8 encoding automatically. PostgreSQL initialization only runs when it
+   creates a new data volume; do not remove an existing volume to apply this
+   update.
 
 5. Run `start.bat` from the repository root. It opens the backend and both
    frontend development servers in separate windows. It does not start
@@ -64,7 +67,9 @@ the PostgreSQL `psql` command-line client (or another SQL client).
    `python -m uvicorn backend.main:app --reload` and run each Vite app from its
    own directory with `npm run dev`.
 
-All API routes are currently `GET` routes: `/`, `/visitors`,
+The kiosk submits completed registrations with `POST /visits/check-in`. See
+[the check-in API contract](./docs/api/check-in.md) for its request and
+response fields. The backend also provides `GET /`, `/visitors`,
 `/visitors/count`, `/hosts`, `/visits`, `/nda/active`, and `/signatures`. The
 active NDA endpoint accepts `language_code` (`fi`, `en`, or `sv`) and defaults
 to `fi`.

@@ -1,6 +1,6 @@
 -- --------------------------------
 -- Visitor Management System
--- Version 0.1.4
+-- Version 0.1.5
 -- File: visits.sql
 -- Copyright: BigJ @2026
 -- --------------------------------
@@ -10,6 +10,7 @@ CREATE TABLE visits (
     visitor_id          UUID NOT NULL,
     host_id             UUID NOT NULL,
     nda_version_id      UUID NOT NULL,
+    nda_document_id     UUID,
     planned_arrival     TIMESTAMPTZ,
     actual_arrival      TIMESTAMPTZ,
     checked_out_at      TIMESTAMPTZ,
@@ -25,5 +26,9 @@ CREATE TABLE visits (
 
     CONSTRAINT fk_visit_nda
         FOREIGN KEY (nda_version_id)
-        REFERENCES nda_versions(id)
+        REFERENCES nda_versions(id),
+
+    CONSTRAINT fk_visit_nda_document
+        FOREIGN KEY (nda_document_id)
+        REFERENCES nda_documents(id)
 );

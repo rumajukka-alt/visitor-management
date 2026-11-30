@@ -1,6 +1,6 @@
 -- --------------------------------
 -- Visitor Management System
--- Version 0.1.4
+-- Version 0.1.5
 -- File: init.sql
 -- Copyright: BigJ @2026
 -- --------------------------------
@@ -75,6 +75,20 @@ CREATE TABLE nda_versions (
 );
 
 -- =====================================================
+-- LOCALIZED NDA DOCUMENTS
+-- =====================================================
+
+CREATE TABLE nda_documents (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    version VARCHAR(20) NOT NULL,
+    language_code VARCHAR(5) NOT NULL,
+    title VARCHAR(255) NOT NULL,
+    content TEXT NOT NULL,
+    active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- =====================================================
 -- VISITS
 -- =====================================================
 
@@ -84,6 +98,7 @@ CREATE TABLE visits (
     visitor_id UUID NOT NULL,
     host_id UUID NOT NULL,
     nda_version_id UUID NOT NULL,
+    nda_document_id UUID,
 
     planned_arrival TIMESTAMPTZ,
     actual_arrival TIMESTAMPTZ,
@@ -104,7 +119,11 @@ CREATE TABLE visits (
 
     CONSTRAINT fk_visit_nda
         FOREIGN KEY (nda_version_id)
-        REFERENCES nda_versions(id)
+        REFERENCES nda_versions(id),
+
+    CONSTRAINT fk_visit_nda_document
+        FOREIGN KEY (nda_document_id)
+        REFERENCES nda_documents(id)
 );
 
 -- =====================================================
@@ -211,3 +230,24 @@ VALUES (
     NOW(),
     TRUE
 );
+
+INSERT INTO nda_documents (version, language_code, title, content)
+VALUES
+    (
+        '1.0',
+        'fi',
+        'Vierailijan salassapitosopimus',
+        'Vierailun aikana saatu tieto on luottamuksellista. Vierailija sitoutuu olemaan jakamatta tai käyttämättä vierailun aikana saamaansa tietoa ilman yrityksen kirjallista lupaa. Salassapitovelvollisuus on voimassa kaksi vuotta vierailusta.'
+    ),
+    (
+        '1.0',
+        'en',
+        'Visitor Non-Disclosure Agreement',
+        'All information obtained during the visit is confidential. The visitor agrees not to disclose or use any information obtained during the visit without prior written permission from the company. This obligation remains valid for two years after the visit.'
+    ),
+    (
+        '1.0',
+        'sv',
+        'Sekretessavtal för besökare',
+        'All information som erhålls under besöket är konfidentiell. Besökaren förbinder sig att inte sprida eller använda information som erhållits under besöket utan företagets skriftliga tillstånd. Sekretessskyldigheten gäller i två år efter besöket.'
+    );

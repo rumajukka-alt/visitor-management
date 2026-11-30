@@ -1,7 +1,7 @@
 <!--
 --------------------------------
 Visitor Management System
-Version 0.1.4
+Version 0.1.5
 File: test_results.md
 Copyright: BigJ @2026
 --------------------------------
@@ -9,20 +9,19 @@ Copyright: BigJ @2026
 
 # Test Results
 
-Last verified: 2026-11-29
+Last verified: 2026-11-30
 
-| Suite | Command / automation | Result |
+| Check | Command / automation | Result |
 |---|---|---|
-| Backend integration suite | `python -m pytest -c pytest.ini backend` from `test_automation/` | PASS — 14 passed |
-| Visitor kiosk Playwright suite | `npm run test:kiosk` from `test_automation/` | PASS — 3 passed |
+| Check-in repository unit test | `python -m pytest -q test_automation/backend/test_visitor_check_in.py` | PASS — 1 passed |
+| Visitor kiosk Playwright suite | `npm run test:kiosk` from `test_automation/` | PASS — 4 passed |
+| Visitor kiosk production build | `npm run build` from `apps/visitor-kiosk/` | PASS |
+| Host portal production build | `npm run build` from `apps/host-portal/` | PASS |
+| Docker Compose configuration | `docker compose config -q` | PASS |
 
 ## Notes
 
-The backend suite was run with PostgreSQL available and the API running at
-`127.0.0.1:8000`. The kiosk suite used mocked host and NDA responses and did
-not require the live backend.
-
-The full backend suite includes seven live HTTP checks; those checks fail if
-the API is not running. The kiosk registration and signature are held in
-browser `sessionStorage`; backend persistence and host notification are not
-implemented or tested by these suites.
+The kiosk suite uses mocked host, NDA, and check-in endpoints. The check-in
+repository test uses a fake connection and verifies bound parameters for
+Unicode fields. A live PostgreSQL write and the full backend integration suite
+were not run during this verification.

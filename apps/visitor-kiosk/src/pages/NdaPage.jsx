@@ -1,6 +1,6 @@
 // --------------------------------
 // Visitor Management System
-// Version 0.1.4
+// Version 0.1.5
 // File: NdaPage.jsx
 // Copyright: BigJ @2026
 // --------------------------------
@@ -11,7 +11,7 @@ import { Navigate, useNavigate } from "react-router-dom";
 import KioskLayout from "../components/KioskLayout";
 import api from "../services/api";
 import { getLanguage, translate } from "../services/language";
-import { getRegistration } from "../services/registration";
+import { getRegistration, saveRegistration } from "../services/registration";
 
 export default function NdaPage() {
     const navigate = useNavigate();
@@ -29,8 +29,8 @@ export default function NdaPage() {
                 if (!data) {
                     throw new Error(translate(language, "ndaUnavailable"));
                 }
-                const agreement = { title: data.title, text: data.content };
-                if (!agreement.title || !agreement.text) {
+                const agreement = { id: data.id, title: data.title, text: data.content };
+                if (!agreement.id || !agreement.title || !agreement.text) {
                     throw new Error(translate(language, "ndaUnavailable"));
                 }
                 if (active) setNda(agreement);
@@ -58,6 +58,7 @@ export default function NdaPage() {
             onSubmit={(event) => {
                 event.preventDefault();
                 sessionStorage.setItem("nda-accepted", "true");
+                saveRegistration({ ...registration, ndaDocumentId: nda.id });
                 navigate("/signature");
             }}
             step={3}

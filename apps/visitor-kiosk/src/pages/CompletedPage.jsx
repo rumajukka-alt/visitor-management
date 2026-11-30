@@ -1,6 +1,6 @@
 // --------------------------------
 // Visitor Management System
-// Version 0.1.4
+// Version 0.1.5
 // File: CompletedPage.jsx
 // Copyright: BigJ @2026
 // --------------------------------
@@ -77,7 +77,7 @@ export default function CompletedPage() {
                     <strong>{registration.name}</strong>
                     <span>{registration.company}</span>
                     <time dateTime={registration.signedAt}>{signedAt}</time>
-                    <p className="ticket-print">{translate(language, "signatureStored")}</p>
+                    <p className="ticket-print">{translate(language, "registrationStored")}</p>
                 </article>
             </div>
         </KioskLayout>

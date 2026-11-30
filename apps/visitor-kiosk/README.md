@@ -1,7 +1,7 @@
 <!--
 --------------------------------
 Visitor Management System
-Version 0.1.4
+Version 0.1.5
 File: README.md
 Copyright: BigJ @2026
 --------------------------------
@@ -29,7 +29,14 @@ npm run dev
 
 Run `npm run build` to create a production build.
 
-Visitor details, NDA acceptance, the signature image, and its timestamp are
-stored in browser `sessionStorage` only. The kiosk does not persist
-registrations or signatures through the backend. Automated browser tests are
-documented in `test_automation/README.md`.
+Form details and temporary NDA acceptance are held in browser `sessionStorage`
+during registration. When the visitor submits a signature, the kiosk sends the
+visitor details, active NDA document ID, and signature image to
+`POST /visits/check-in`. The backend stores the visitor, visit, and signature
+together in PostgreSQL. The completion screen is shown only after a successful
+response; if the request fails, the visitor can retry from the signature step.
+
+The backend and database must be running, and an active host and localized NDA
+must be configured. New Docker databases initialize the localized NDA schema;
+existing databases need the migration documented in the root README.
+Automated browser tests are documented in `test_automation/README.md`.

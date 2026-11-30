@@ -1,6 +1,6 @@
 // --------------------------------
 // Visitor Management System
-// Version 0.1.4
+// Version 0.1.5
 // File: language.js
 // Copyright: BigJ @2026
 // --------------------------------
@@ -38,11 +38,12 @@ const translations = {
         signatureFor: "Allekirjoittaja",
         clear: "Tyhjennä",
         signatureRequired: "Lisää allekirjoitus ennen jatkamista.",
+        registrationError: "Ilmoittautumista ei voitu tallentaa. Tarkista yhteys ja yritä uudelleen.",
         finish: "Hyväksy ja allekirjoita",
         completeTitle: "Kiitos, olet valmis",
         hostSelected: "on valittu tapaamisyhteyshenkilöksi.",
         visitor: "Vierailija",
-        signatureStored: "Allekirjoitus on tallennettu tähän istuntoon.",
+        registrationStored: "Ilmoittautuminen ja allekirjoitus on tallennettu.",
         returnHome: "Palataan alkuun",
         startOver: "Aloita uusi rekisteröinti",
     },
@@ -72,11 +73,12 @@ const translations = {
         signatureFor: "Signing as",
         clear: "Clear",
         signatureRequired: "Please add your signature before continuing.",
+        registrationError: "Your registration could not be saved. Check the connection and try again.",
         finish: "Accept and sign",
         completeTitle: "Thank you, you're all set",
         hostSelected: "is your selected host.",
         visitor: "Visitor",
-        signatureStored: "Your signature has been stored in this browser session.",
+        registrationStored: "Your registration and signature have been saved.",
         returnHome: "Returning to the start",
         startOver: "Start a new registration",
     },
@@ -106,11 +108,12 @@ const translations = {
         signatureFor: "Undertecknare",
         clear: "Rensa",
         signatureRequired: "Lägg till din underskrift innan du fortsätter.",
+        registrationError: "Registreringen kunde inte sparas. Kontrollera anslutningen och försök igen.",
         finish: "Godkänn och skriv under",
         completeTitle: "Tack, du är klar",
         hostSelected: "är vald som din kontaktperson.",
         visitor: "Besökare",
-        signatureStored: "Din underskrift har sparats i den här webbläsarsessionen.",
+        registrationStored: "Registreringen och underskriften har sparats.",
         returnHome: "Återgår till start",
         startOver: "Starta en ny registrering",
     },
