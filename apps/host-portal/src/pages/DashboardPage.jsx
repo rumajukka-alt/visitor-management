@@ -1,19 +1,18 @@
 // --------------------------------
 // Visitor Management System
-// Version 0.1.5
+// Version 0.1.6
 // File: DashboardPage.jsx
 // Copyright: BigJ @2026
 // --------------------------------
 
 import { useEffect, useState } from "react";
-import axios from "axios";
+import { getVisitorCount } from "../services/api";
 
 export default function DashboardPage() {
     const [visitorCount, setVisitorCount] = useState(0);
 
     useEffect(() => {
-        axios
-            .get("http://localhost:8000/visitors/count")
+        getVisitorCount()
             .then((response) => {
                 setVisitorCount(response.data.count);
             })

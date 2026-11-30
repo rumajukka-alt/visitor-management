@@ -1,13 +1,50 @@
 <!--
 --------------------------------
 Visitor Management System
-Version 0.1.5
+Version 0.1.6
 File: release_notes.md
 Copyright: BigJ @2026
 --------------------------------
 -->
 
 # Release Notes
+
+## v0.1.6 — Linux production deployment
+
+### Deployment
+
+- Added a default Docker Compose production stack with `postgres`,
+  `visitor-api`, and `nginx`.
+- Nginx serves the production builds of the visitor kiosk and host portal, and
+  reverse proxies `/api/` to FastAPI. Vite development servers are not used in
+  production.
+- Added a dedicated production PostgreSQL volume and separate PostgreSQL
+  administrator and application database credentials.
+- Added Alembic migrations for the clean initial schema and required localized
+  default NDA seed. Production starts without development/test records or
+  hosts; administrators must add the production host roster.
+- Kept the legacy Windows development Compose configuration and startup
+  workflow available.
+
+### Verification
+
+- Both React production builds completed.
+- The production images built and the isolated Compose stack started with
+  PostgreSQL and API healthy.
+- Smoke checks passed for kiosk static content, the host-portal SPA route,
+  `/api/` proxying, the localized NDA endpoint, and empty fresh host/visitor
+  tables.
+- The isolated validation stack and its temporary database volume were
+  removed after testing. Full backend integration tests and a live visitor
+  check-in were not part of this verification.
+
+### Deployment notes
+
+- Create `.env.production` and `.env.production.api` from their example files
+  and set strong credentials before running `docker compose up -d`.
+- Replace the placeholder NDA and load production hosts before real use.
+- The stack currently serves HTTP only and has no authentication; restrict it
+  to a trusted network until TLS and authentication are configured.
 
 ## v0.1.5 — PostgreSQL visitor check-in
 

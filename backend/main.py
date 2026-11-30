@@ -1,6 +1,6 @@
 # --------------------------------
 # Visitor Management System
-# Version 0.1.5
+# Version 0.1.6
 # File: main.py
 # Copyright: BigJ @2026
 # --------------------------------
@@ -28,6 +28,9 @@ app.add_middleware(
 
         "http://localhost:5174",
         "http://127.0.0.1:5174",
+
+        "http://192.168.1.108:5173",
+        "http://192.168.1.108:5174",
     ],
     allow_credentials=True,
     allow_methods=["*"],
