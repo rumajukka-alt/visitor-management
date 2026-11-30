@@ -1,6 +1,6 @@
 // --------------------------------
 // Visitor Management System
-// Version 0.1.5
+// Version 0.1.6
 // File: AppRoutes.jsx
 // Copyright: BigJ @2026
 // --------------------------------
@@ -13,7 +13,7 @@ import VisitorDetailsPage from "../pages/VisitorDetailsPage";
 
 export default function AppRoutes() {
     return (
-        <BrowserRouter>
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
             <Routes>
                 <Route
                     path="/"

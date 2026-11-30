@@ -1,7 +1,7 @@
 <!--
 --------------------------------
 Visitor Management System
-Version 0.1.5
+Version 0.1.6
 File: architecture_overview.md
 Copyright: BigJ @2026
 --------------------------------
@@ -9,15 +9,26 @@ Copyright: BigJ @2026
 
 # Visitor Management System
 
-Version: 0.1.5
+Version: 0.1.6
 
 ## Architecture
 
 ```text
-Visitor kiosk ─┐
-               ├─> FastAPI routes -> services -> repositories -> PostgreSQL
-Host portal ───┘
+Windows development:
+Visitor kiosk (Vite :5173) ─┐
+Host portal (Vite :5174) ───┼─> FastAPI -> services -> repositories -> PostgreSQL
+                             ┘
+
+Linux production (Docker Compose):
+Visitor kiosk static build ──┐
+Host portal static build ───┴─> Nginx ── /api ──> FastAPI ──> PostgreSQL
+                                 /       /host-portal/
 ```
+
+Production Compose services are `postgres`, `visitor-api`, and `nginx`.
+Nginx serves the two React builds and reverse proxies `/api/`; PostgreSQL and
+FastAPI are not published directly to the host. The production database uses
+a separate named volume from the legacy development Compose configuration.
 
 ## Components
 
@@ -50,11 +61,12 @@ also record the exact accepted localized document in `nda_document_id`.
 Signatures are stored against the created visit. Database connections use
 UTF-8 and visitor data is sent using parameterized SQL.
 
-New Docker databases initialize localized Finnish, English, and Swedish NDA
-documents and UTF-8 encoding. Existing databases must have the localized NDA
-schema and seed, then apply
-`database/migrations/001_add_nda_document_to_visits.sql`. See the root README
-for the exact setup steps.
+The legacy development Docker configuration initializes its database from
+`infrastructure/postgres/init.sql`. Production creates a clean database and
+uses the Alembic revisions in `database/alembic/versions` to create the schema
+and seed only the required localized default NDA. It does not seed hosts or
+test/development records. Existing development databases and their SQL
+migrations remain separate. See the root README for setup steps.
 
 ### Tests
 

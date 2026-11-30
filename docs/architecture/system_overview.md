@@ -1,7 +1,7 @@
 <!--
 --------------------------------
 Visitor Management System
-Version 0.1.5
+Version 0.1.6
 File: system_overview.md
 Copyright: BigJ @2026
 --------------------------------
@@ -9,7 +9,7 @@ Copyright: BigJ @2026
 
 # Visitor Management System
 
-Version: 0.1.5
+Version: 0.1.6
 
 ## Architecture
 
@@ -35,3 +35,17 @@ visitor, visit, and signature records are written atomically to PostgreSQL.
 Existing databases need the migration described in the root README. See
 `architecture_overview.md` for the layer diagram and database initialization
 notes.
+
+## Production deployment
+
+On Linux, Docker Compose runs PostgreSQL, the FastAPI `visitor-api`, and Nginx.
+Nginx serves the kiosk at `/`, the host portal at `/host-portal/`, and proxies
+`/api/` to FastAPI. Alembic creates the schema on the dedicated production
+database volume and seeds only the required default NDA. Hosts must be loaded
+separately. The legacy Windows Vite and Uvicorn development workflow remains
+available through `start.bat`, `npm run dev`, and
+`uvicorn backend.main:app --reload`.
+
+The current deployment is HTTP-only and the application does not implement
+authentication. Keep it on a trusted network until TLS and authentication are
+configured.
