@@ -1,6 +1,6 @@
 # --------------------------------
 # Visitor Management System
-# Version 0.1.6
+# Version 0.1.7
 # File: visit_repository.py
 # Copyright: BigJ @2026
 # --------------------------------
@@ -18,6 +18,67 @@ class RegistrationReferenceError(Exception):
 
 
 class VisitRepository:
+
+    def anonymize_expired_visitors(self, retention_days):
+        conn = get_connection()
+
+        try:
+            with conn:
+                with conn.cursor() as cur:
+                    cur.execute(
+                        """
+                        UPDATE signatures AS signature
+                        SET signature_data = '',
+                            ip_address = NULL
+                        FROM visits AS visit
+                        WHERE signature.visit_id = visit.id
+                          AND signature.signed_at <=
+                              NOW() - (%s * INTERVAL '1 day')
+                          AND (
+                              signature.signature_data <> ''
+                              OR signature.ip_address IS NOT NULL
+                          )
+                        """,
+                        (retention_days,),
+                    )
+                    anonymized_signatures = cur.rowcount
+
+                    cur.execute(
+                        """
+                        UPDATE visitors AS visitor
+                        SET first_name = 'Anonymized',
+                            last_name = 'Visitor',
+                            company = 'Anonymized',
+                            email = NULL,
+                            phone = NULL,
+                            updated_at = NOW()
+                        WHERE EXISTS (
+                            SELECT 1
+                            FROM visits AS visit
+                            JOIN signatures AS signature
+                              ON signature.visit_id = visit.id
+                            WHERE visit.visitor_id = visitor.id
+                              AND signature.signed_at <=
+                                  NOW() - (%s * INTERVAL '1 day')
+                        )
+                          AND (
+                              visitor.first_name <> 'Anonymized'
+                              OR visitor.last_name <> 'Visitor'
+                              OR visitor.company <> 'Anonymized'
+                              OR visitor.email IS NOT NULL
+                              OR visitor.phone IS NOT NULL
+                          )
+                        """,
+                        (retention_days,),
+                    )
+                    anonymized_visitors = cur.rowcount
+        finally:
+            conn.close()
+
+        return {
+            "signatures": anonymized_signatures,
+            "visitors": anonymized_visitors,
+        }
 
     def create_check_in(
         self,

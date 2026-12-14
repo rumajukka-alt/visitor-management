@@ -1,6 +1,6 @@
 // --------------------------------
 // Visitor Management System
-// Version 0.1.6
+// Version 0.1.7
 // File: language.js
 // Copyright: BigJ @2026
 // --------------------------------
@@ -14,10 +14,10 @@ export const languages = [
 const translations = {
     fi: {
         step: "Vaihe",
-        welcomeTitle: "Tervetuloa",
+        welcomeTitle: "Tervetuloa BigJ Company",
         welcomeText: "Rekisteröidy vierailijaksi alle minuutissa",
         start: "Aloita",
-        visitorTitle: "Kerro, kuka olet",
+        visitorTitle: "Tervetuloa, ilmoittaudu sisään",
         name: "Nimi",
         company: "Yritys",
         email: "Sähköposti",
@@ -27,6 +27,9 @@ const translations = {
         hostsError: "Yhteyshenkilöitä ei voitu ladata",
         noHosts: "Yhteyshenkilöitä ei löytynyt",
         keyboard: "Näyttönäppäimistö",
+        capsLock: "Isot kirjaimet",
+        symbols: "Numerot ja erikoismerkit",
+        letters: "Kirjaimet",
         space: "Väli",
         back: "Takaisin",
         continue: "Jatka",
@@ -46,13 +49,15 @@ const translations = {
         registrationStored: "Ilmoittautuminen ja allekirjoitus on tallennettu.",
         returnHome: "Palataan alkuun",
         startOver: "Aloita uusi rekisteröinti",
+        copyrightLoading: "Ladataan tekijänoikeustietoja…",
+        copyrightError: "Tekijänoikeustietoja ei voitu ladata.",
     },
     en: {
         step: "Step",
-        welcomeTitle: "Welcome",
+        welcomeTitle: "Welcome BigJ Company",
         welcomeText: "Register as a visitor in less than a minute",
         start: "Start",
-        visitorTitle: "Tell us about yourself",
+        visitorTitle: "Welcome, Please check in",
         name: "Name",
         company: "Company",
         email: "Email",
@@ -62,6 +67,9 @@ const translations = {
         hostsError: "Hosts could not be loaded",
         noHosts: "No hosts found",
         keyboard: "On-screen keyboard",
+        capsLock: "Caps Lock",
+        symbols: "Numbers and symbols",
+        letters: "Letters",
         space: "Space",
         back: "Back",
         continue: "Continue",
@@ -81,13 +89,15 @@ const translations = {
         registrationStored: "Your registration and signature have been saved.",
         returnHome: "Returning to the start",
         startOver: "Start a new registration",
+        copyrightLoading: "Loading copyright information…",
+        copyrightError: "Copyright information could not be loaded.",
     },
     sv: {
         step: "Steg",
-        welcomeTitle: "Välkommen",
+        welcomeTitle: "Välkommen BigJ Company",
         welcomeText: "Registrera dig som besökare på mindre än en minut",
         start: "Börja",
-        visitorTitle: "Berätta om dig själv",
+        visitorTitle: "Välkommen, registrera dig",
         name: "Namn",
         company: "Företag",
         email: "E-post",
@@ -97,6 +107,9 @@ const translations = {
         hostsError: "Kontaktpersoner kunde inte laddas",
         noHosts: "Inga kontaktpersoner hittades",
         keyboard: "Skärmtangentbord",
+        capsLock: "Versaler",
+        symbols: "Siffror och symboler",
+        letters: "Bokstäver",
         space: "Mellanslag",
         back: "Tillbaka",
         continue: "Fortsätt",
@@ -116,6 +129,8 @@ const translations = {
         registrationStored: "Registreringen och underskriften har sparats.",
         returnHome: "Återgår till start",
         startOver: "Starta en ny registrering",
+        copyrightLoading: "Laddar upphovsrättsinformation…",
+        copyrightError: "Upphovsrättsinformationen kunde inte laddas.",
     },
 };
 

@@ -1,3 +1,10 @@
+# --------------------------------
+# Visitor Management System
+# Version 0.1.7
+# File: 0002_required_nda_seed.py
+# Copyright: BigJ @2026
+# --------------------------------
+
 from pathlib import Path
 
 from alembic import op

@@ -1,6 +1,6 @@
 // --------------------------------
 // Visitor Management System
-// Version 0.1.6
+// Version 0.1.7
 // File: playwright.config.js
 // Copyright: BigJ @2026
 // --------------------------------
@@ -25,8 +25,11 @@ export default defineConfig({
         screenshot: "only-on-failure",
     },
     webServer: {
-        command: "npm run dev -- --host 127.0.0.1 --port 5187 --strictPort",
+        command: "npm run dev -- --host 127.0.0.1 --port 5187 --strictPort --bypass-lock",
         cwd: kioskDirectory,
+        env: {
+            VITE_API_URL: "http://localhost:8000",
+        },
         url: "http://127.0.0.1:5187",
         reuseExistingServer: !process.env.CI,
         timeout: 60_000,

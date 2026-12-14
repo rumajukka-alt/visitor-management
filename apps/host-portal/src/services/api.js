@@ -1,6 +1,6 @@
 // --------------------------------
 // Visitor Management System
-// Version 0.1.6
+// Version 0.1.7
 // File: api.js
 // Copyright: BigJ @2026
 // --------------------------------
@@ -25,6 +25,14 @@ export const getVisitorCount = async () => {
 
 export const getHosts = async () => {
     return axios.get(`${API_BASE}/hosts`);
+};
+
+export const getSignedVisitors = async () => {
+    return axios.get(`${API_BASE}/signatures/report`);
+};
+
+export const getKioskEvents = async (limit = 100) => {
+    return axios.get(`${API_BASE}/kiosk/events`, { params: { limit } });
 };
 
 export const updateVisitStatus = async (

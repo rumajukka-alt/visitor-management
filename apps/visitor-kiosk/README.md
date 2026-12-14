@@ -1,7 +1,7 @@
 <!--
 --------------------------------
 Visitor Management System
-Version 0.1.6
+Version 0.1.7
 File: README.md
 Copyright: BigJ @2026
 --------------------------------
@@ -37,6 +37,11 @@ together in PostgreSQL. The completion screen is shown only after a successful
 response; if the request fails, the visitor can retry from the signature step.
 
 The backend and database must be running, and an active host and localized NDA
-must be configured. New Docker databases initialize the localized NDA schema;
-existing databases need the migration documented in the root README.
+must be configured. Apply the Alembic migrations before starting the backend;
+production setup is documented in `docs/INSTALL.md`.
+
+The on-screen keyboard supports Nordic letters, Caps Lock, and a number/symbol
+layout. After a successful check-in, the completion screen returns to the
+welcome page after seven seconds. The kiosk also retrieves its copyright
+notice from the backend and sends best-effort open/close lifecycle events.
 Automated browser tests are documented in `test_automation/README.md`.

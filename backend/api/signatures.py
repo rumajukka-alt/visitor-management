@@ -1,6 +1,6 @@
 # --------------------------------
 # Visitor Management System
-# Version 0.1.6
+# Version 0.1.7
 # File: signatures.py
 # Copyright: BigJ @2026
 # --------------------------------
@@ -19,3 +19,9 @@ service = SignatureService()
 def get_signatures():
 
     return service.get_signatures()
+
+
+@router.get("/signatures/report")
+def get_signed_visitors():
+
+    return service.get_signed_visitors()

@@ -1,6 +1,6 @@
 # --------------------------------
 # Visitor Management System
-# Version 0.1.6
+# Version 0.1.7
 # File: test_api.py
 # Copyright: BigJ @2026
 # --------------------------------
@@ -20,6 +20,9 @@ ENDPOINTS = [
     "/visits",
     "/nda/active",
     "/signatures",
+    "/copyright",
+    "/signatures/report",
+    "/kiosk/events",
 ]
 
 pytestmark = pytest.mark.integration

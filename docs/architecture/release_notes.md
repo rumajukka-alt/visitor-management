@@ -1,7 +1,7 @@
 <!--
 --------------------------------
 Visitor Management System
-Version 0.1.6
+Version 0.1.7
 File: release_notes.md
 Copyright: BigJ @2026
 --------------------------------
@@ -9,42 +9,69 @@ Copyright: BigJ @2026
 
 # Release Notes
 
-## v0.1.6 — Linux production deployment
+## v0.1.7 — Debian 13 deployment, privacy, and kiosk improvements
 
 ### Deployment
 
-- Added a default Docker Compose production stack with `postgres`,
-  `visitor-api`, and `nginx`.
-- Nginx serves the production builds of the visitor kiosk and host portal, and
-  reverse proxies `/api/` to FastAPI. Vite development servers are not used in
-  production.
-- Added a dedicated production PostgreSQL volume and separate PostgreSQL
-  administrator and application database credentials.
+- Replaced the unsupported container deployment instructions with a supported
+  Debian 13 installation using Nginx, a systemd-managed FastAPI service, and
+  the company's PostgreSQL server. See the [installation guide](../INSTALL.md)
+  and [IT handover](IT_HANDOVER.md).
+- Added migrations for the configurable kiosk copyright notice and kiosk
+  lifecycle event log.
+
+### Kiosk and host portal
+
+- Added kiosk lifecycle event recording (`OPEN` and `CLOSE`) and a host-portal
+  page for reviewing recent events. Logging is best effort and does not block
+  visitor check-in.
+- Added a signed-visitor report to the host portal, including the signing
+  timestamp and stored signature; anonymized signatures are identified in the
+  report.
+- Added a configurable retention period with `VISITOR_RETENTION_DAYS`
+  (365 days by default). Visitor identifying details, contact information,
+  signature data, and signature IP address are anonymized after that period,
+  measured from the signature timestamp. The job runs at startup and every
+  24 hours.
+- The kiosk loads its copyright notice from `GET /copyright`.
+- Improved the on-screen keyboard with Nordic letters, Caps Lock, and a
+  number/symbol layout. Successful check-ins now return to the welcome screen
+  after a seven-second completion period.
+
+### Validation and deployment notes
+
+- The visitor-kiosk production build and targeted Playwright tests for
+  successful check-in and return to the welcome screen passed.
+- The application has no authentication or authorization. Restrict it to an
+  approved internal network and do not expose it to the public internet.
+- Replace the example NDA content and load the production host roster before
+  accepting real registrations.
+
+> Historiallinen julkaisutieto. v0.1.6:n konttikokeilu ei ole hyväksytty tai
+> tuettu käyttöönottotapa. Tuotantoon hyväksytty ratkaisu on Debian 13:n
+> natiivi palveluasennus; katso [asennusohje](../INSTALL.md).
+
+## v0.1.6 — historical deployment experiment (not approved)
+
+### Deployment
+
+- Prototyped a container-based deployment. This experiment is not approved
+  for use and is not included in the supported installation package.
+- The supported deployment now uses native Debian services and the company's
+  PostgreSQL server; see the Debian 13 installation guide.
 - Added Alembic migrations for the clean initial schema and required localized
   default NDA seed. Production starts without development/test records or
   hosts; administrators must add the production host roster.
-- Kept the legacy Windows development Compose configuration and startup
-  workflow available.
 
 ### Verification
 
 - Both React production builds completed.
-- The production images built and the isolated Compose stack started with
-  PostgreSQL and API healthy.
-- Smoke checks passed for kiosk static content, the host-portal SPA route,
-  `/api/` proxying, the localized NDA endpoint, and empty fresh host/visitor
-  tables.
-- The isolated validation stack and its temporary database volume were
-  removed after testing. Full backend integration tests and a live visitor
-  check-in were not part of this verification.
+- The isolated deployment experiment was smoke-tested. This historical result
+  does not indicate that the experiment is approved for deployment.
 
 ### Deployment notes
 
-- Create `.env.production` and `.env.production.api` from their example files
-  and set strong credentials before running `docker compose up -d`.
 - Replace the placeholder NDA and load production hosts before real use.
-- The stack currently serves HTTP only and has no authentication; restrict it
-  to a trusted network until TLS and authentication are configured.
 
 ## v0.1.5 — PostgreSQL visitor check-in
 
@@ -57,9 +84,9 @@ Copyright: BigJ @2026
 - The visit stores the exact accepted NDA document.
 - PostgreSQL connections use UTF-8 and SQL inserts use bound parameters,
   supporting Finnish and other non-ASCII names.
-- New Docker databases initialize localized Finnish, English, and Swedish NDA
-  documents. Existing databases must apply
-  `database/migrations/001_add_nda_document_to_visits.sql`.
+- Historical deployment experiments initialized localized Finnish, English,
+  and Swedish NDA documents. The supported installation uses Alembic
+  migrations to set up the database.
 
 ### API
 
@@ -94,8 +121,8 @@ Copyright: BigJ @2026
   the backend (fixed in v0.1.5).
 - There are no write endpoints or authentication.
 - The host-portal dashboard and visitor-details pages are placeholders.
-- The Docker database initializer did not apply the localized `nda_documents`
-  schema or seed (fixed for newly created databases in v0.1.5).
+- An earlier database initializer did not apply the localized
+  `nda_documents` schema or seed (fixed in v0.1.5).
 - The test-data seed script does not add the signature rows required by the
   seed-data integration test.
 

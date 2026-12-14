@@ -1,7 +1,7 @@
 <!--
 --------------------------------
 Visitor Management System
-Version 0.1.6
+Version 0.1.7
 File: check-in.md
 Copyright: BigJ @2026
 --------------------------------
@@ -85,9 +85,9 @@ completion screen.
 
 ## Database setup
 
-New Docker databases initialize the required localized NDA table and seed
-documents. For an existing database, see the migration and setup instructions
-in the [root README](../../README.md).
+The localized NDA table and example documents are created by the Alembic
+migrations. For database provisioning and migration instructions, see the
+[Debian 13 installation guide](../INSTALL.md).
 
 ## Related tests
 

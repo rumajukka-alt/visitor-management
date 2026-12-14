@@ -1,3 +1,10 @@
+# --------------------------------
+# Visitor Management System
+# Version 0.1.7
+# File: env.py
+# Copyright: BigJ @2026
+# --------------------------------
+
 import os
 
 from alembic import context

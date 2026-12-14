@@ -1,3 +1,10 @@
+-- --------------------------------
+-- Visitor Management System
+-- Version 0.1.7
+-- File: 0001_initial_schema.sql
+-- Copyright: BigJ @2026
+-- --------------------------------
+
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
 CREATE TABLE hosts (

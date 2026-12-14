@@ -1,3 +1,10 @@
+-- --------------------------------
+-- Visitor Management System
+-- Version 0.1.7
+-- File: production-init.sql
+-- Copyright: BigJ @2026
+-- --------------------------------
+
 \getenv app_role DB_USER
 \getenv app_password DB_PASSWORD
 

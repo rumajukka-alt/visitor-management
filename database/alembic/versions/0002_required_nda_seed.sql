@@ -1,3 +1,10 @@
+-- --------------------------------
+-- Visitor Management System
+-- Version 0.1.7
+-- File: 0002_required_nda_seed.sql
+-- Copyright: BigJ @2026
+-- --------------------------------
+
 INSERT INTO nda_versions (
     version_number,
     title,

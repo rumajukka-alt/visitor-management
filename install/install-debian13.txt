@@ -1,0 +1,11 @@
+Debian 13 -asennuspaketin käyttö:
+
+1. Lue docs/INSTALL.md (ZIP-paketissa tiedosto on nimellä INSTALL.md).
+2. Asenna palvelimen paketit: python3, python3-venv ja nginx.
+3. Pura IT:lle luotu ZIP ja suorita sen juuresta:
+   sudo bash install/install-debian13.sh
+4. Määritä PostgreSQL-yhteys, aja migraatiot ja ota Nginx/TLS käyttöön
+   INSTALL.md-ohjeen mukaan.
+
+Tämä asennus käyttää yrityksen PostgreSQL-palvelinta. Se ei asenna
+PostgreSQL-palvelinta eikä automaattisesti avaa palomuuria tai DNS:ää.

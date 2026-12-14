@@ -1,6 +1,6 @@
 -- --------------------------------
 -- Visitor Management System
--- Version 0.1.6
+-- Version 0.1.7
 -- File: audit_log.sql
 -- Copyright: BigJ @2026
 -- --------------------------------

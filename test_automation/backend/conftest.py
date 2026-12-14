@@ -1,6 +1,6 @@
 # --------------------------------
 # Visitor Management System
-# Version 0.1.6
+# Version 0.1.7
 # File: conftest.py
 # Copyright: BigJ @2026
 # --------------------------------

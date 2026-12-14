@@ -1,7 +1,7 @@
 <!--
 --------------------------------
 Visitor Management System
-Version 0.1.6
+Version 0.1.7
 File: README.md
 Copyright: BigJ @2026
 --------------------------------
@@ -27,7 +27,7 @@ npm ci
 npm run install:browsers
 ```
 
-Run the four Playwright tests:
+Run the eight Playwright tests:
 
 ```powershell
 npm run test:kiosk
@@ -48,9 +48,9 @@ python -m pip install -r test_automation/requirements.txt
 ```
 
 The backend tests use the database settings loaded from the repository-root
-`.env`. Start PostgreSQL and ensure the schema and test data are present. For
-the Docker development database, the root README describes the localized NDA
-schema and seed setup. Load the sample visitor/host/visit records once with:
+`.env`. Start PostgreSQL and ensure the schema and test data are present. Apply
+the Alembic migrations first; the root README describes local database setup.
+Load the sample visitor/host/visit records once with:
 
 ```powershell
 psql -h localhost -U postgres -d Visitor_Management -f database/seeds/seed_test_data.sql
@@ -85,3 +85,8 @@ It does not replace a live PostgreSQL integration test.
 
 `npm run test:all` runs the backend suite first and then the kiosk suite, so all
 backend prerequisites must be running.
+
+From the repository root, `test.bat` checks that PostgreSQL and the minimum
+test data are available, starts the backend API in a separate window if needed,
+and runs `npm run test:all`. It does not create or reset the database or test
+data. Close the API window when it is no longer needed.

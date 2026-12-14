@@ -8,6 +8,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY backend ./backend
 COPY packages ./packages
 COPY database/alembic ./database/alembic
+COPY database/schema ./database/schema
 COPY alembic.ini ./alembic.ini
 
 EXPOSE 8000

@@ -1,6 +1,6 @@
 # --------------------------------
 # Visitor Management System
-# Version 0.1.6
+# Version 0.1.7
 # File: visit_service.py
 # Copyright: BigJ @2026
 # --------------------------------
@@ -32,3 +32,6 @@ class VisitService:
         return {
             "visitors": self.repository.count()
         }
+
+    def anonymize_expired_visitors(self, retention_days):
+        return self.repository.anonymize_expired_visitors(retention_days)

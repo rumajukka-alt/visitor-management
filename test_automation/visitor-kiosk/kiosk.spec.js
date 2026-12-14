@@ -1,6 +1,6 @@
 // --------------------------------
 // Visitor Management System
-// Version 0.1.6
+// Version 0.1.7
 // File: kiosk.spec.js
 // Copyright: BigJ @2026
 // --------------------------------
@@ -10,6 +10,7 @@ import { expect, test } from "@playwright/test";
 const api = "http://localhost:8000";
 const hostId = "00000000-0000-0000-0000-000000000001";
 const ndaDocumentId = "00000000-0000-0000-0000-000000000002";
+let kioskEvents;
 
 async function fulfillCheckIn(route, status = 201, response = {
     visitor_id: "visitor-1",
@@ -37,6 +38,37 @@ async function fulfillCheckIn(route, status = 201, response = {
 }
 
 test.beforeEach(async ({ page }) => {
+    kioskEvents = [];
+    await page.route(`${api}/kiosk/event`, async (route) => {
+        const request = route.request();
+        const origin = request.headers().origin;
+        const headers = {
+            "access-control-allow-origin": origin || "*",
+            "access-control-allow-methods": "POST, OPTIONS",
+            "access-control-allow-headers": "content-type",
+        };
+
+        if (request.method() === "OPTIONS") {
+            await route.fulfill({ status: 204, headers });
+            return;
+        }
+
+        kioskEvents.push(JSON.parse(request.postData() || "{}"));
+        await route.fulfill({
+            status: 202,
+            headers,
+            contentType: "application/json",
+            body: JSON.stringify({ status: "recorded" }),
+        });
+    });
+    await page.route(`${api}/copyright`, (route) => route.fulfill({
+        contentType: "application/json",
+        body: JSON.stringify({
+            copyright: "BigJ",
+            year: 2026,
+            status: "Confidential",
+        }),
+    }));
     await page.route(`${api}/hosts`, (route) => route.fulfill({
         contentType: "application/json",
         body: JSON.stringify([
@@ -56,6 +88,78 @@ test.beforeEach(async ({ page }) => {
     await page.route(`${api}/visits/check-in`, (route) => fulfillCheckIn(route));
 });
 
+test("logs kiosk open and close events with a persistent device ID", async ({ page }) => {
+    await page.goto("/");
+    await expect.poll(() => kioskEvents.length).toBe(1);
+    expect(kioskEvents[0].event_type).toBe("OPEN");
+
+    const deviceId = await page.evaluate(() => localStorage.getItem("kiosk-device-id"));
+    expect(deviceId).toBeTruthy();
+    expect(kioskEvents[0].device_identifier).toBe(deviceId);
+
+    await page.evaluate(() => window.dispatchEvent(new Event("beforeunload")));
+    await expect.poll(() => kioskEvents.length).toBe(2);
+    expect(kioskEvents[1].event_type).toBe("CLOSE");
+    expect(kioskEvents[1].device_identifier).toBe(deviceId);
+});
+
+test("continues kiosk operation when lifecycle logging is unavailable", async ({ page }) => {
+    await page.route(`${api}/kiosk/event`, (route) => route.fulfill({ status: 503 }));
+
+    await page.goto("/");
+
+    await expect(page.getByRole("heading", { name: "Tervetuloa" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Aloita" })).toBeEnabled();
+});
+
+test("caps lock types uppercase Nordic and Latin letters", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Aloita" }).click();
+
+    const nameField = page.getByLabel("Nimi", { exact: true });
+    const capsLockButton = page.getByRole("button", { name: "Isot kirjaimet" });
+    const keyboardRows = page.locator(".screen-keyboard .keyboard-row");
+    await expect(keyboardRows).toHaveCount(4);
+    await expect(keyboardRows.nth(0).locator("button")).toHaveText(
+        [..."qwertyuiopå"],
+    );
+    await expect(keyboardRows.nth(1).locator("button")).toHaveText(
+        [..."asdfghjklöä"],
+    );
+    await expect(keyboardRows.nth(2).locator("button")).toHaveText([
+        "⇪",
+        ..."zxcvbnmæø",
+        "⌫",
+    ]);
+    await expect(keyboardRows.nth(3).locator("button")).toHaveText(["?123", "Väli"]);
+
+    await capsLockButton.click();
+    await expect(capsLockButton).toHaveAttribute("aria-pressed", "true");
+    await page.getByRole("button", { name: "A", exact: true }).click();
+    await page.getByRole("button", { name: "Ä", exact: true }).click();
+    await expect(nameField).toHaveValue("AÄ");
+
+    await capsLockButton.click();
+    await page.getByRole("button", { name: "b", exact: true }).click();
+    await expect(nameField).toHaveValue("AÄb");
+
+    await page.getByRole("button", { name: "Numerot ja erikoismerkit" }).click();
+    await expect(keyboardRows.nth(0).locator("button")).toHaveText([..."1234567890"]);
+    await page.getByRole("button", { name: "@", exact: true }).click();
+    await page.getByRole("button", { name: ".", exact: true }).click();
+    await expect(nameField).toHaveValue("AÄb@.");
+
+    await page.getByRole("button", { name: "Kirjaimet" }).click();
+    await expect(keyboardRows.nth(0).locator("button")).toHaveText([... "qwertyuiopå"]);
+});
+
+test("completion without a saved signature returns to the welcome page", async ({ page }) => {
+    await page.goto("/complete");
+
+    await expect(page).toHaveURL("/");
+    await expect(page.getByRole("heading", { name: "Tervetuloa" })).toBeVisible();
+});
+
 test("visitor completes registration only after accepting the NDA and signing", async ({ page }) => {
     let submittedRegistration;
     await page.route(`${api}/visits/check-in`, async (route) => {
@@ -69,6 +173,9 @@ test("visitor completes registration only after accepting the NDA and signing", 
 
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Tervetuloa" })).toBeVisible();
+    await expect(page.getByText(
+        "Copyright: BigJ @2026 v0.1.7 CONFIDENTIAL",
+    )).toBeVisible();
     await page.getByRole("button", { name: "English" }).click();
     await expect(page.getByRole("heading", { name: "Welcome" })).toBeVisible();
     await page.getByRole("button", { name: "Suomi" }).click();
@@ -105,6 +212,7 @@ test("visitor completes registration only after accepting the NDA and signing", 
     await signButton.click();
 
     await expect(page.getByRole("heading", { name: "Kiitos, olet valmis" })).toBeVisible();
+    await expect(page.getByText(/7 s/)).toBeVisible();
     await expect(page.getByText("Äino Örn", { exact: true })).toBeVisible();
     await expect(page.getByText("Matti Rautio on valittu tapaamisyhteyshenkilöksi.")).toBeVisible();
 
@@ -122,8 +230,8 @@ test("visitor completes registration only after accepting the NDA and signing", 
     expect(submittedRegistration.host_id).toBe(hostId);
     expect(submittedRegistration.nda_document_id).toBe(ndaDocumentId);
 
-    await page.getByRole("button", { name: "Aloita uusi rekisteröinti" }).click();
-    await expect(page.getByRole("heading", { name: "Tervetuloa" })).toBeVisible();
+    await expect(page).toHaveURL("/", { timeout: 10000 });
+    await expect(page.getByRole("heading", { name: "Tervetuloa" })).toBeVisible({ timeout: 6000 });
 });
 
 test("registration stays on the signature page when the backend cannot save it", async ({ page }) => {

@@ -1,6 +1,6 @@
 # --------------------------------
 # Visitor Management System
-# Version 0.1.6
+# Version 0.1.7
 # File: docker-compose.yml
 # Copyright: BigJ @2026
 # --------------------------------
@@ -18,6 +18,8 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./infrastructure/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ./database/schema/copyright.sql:/docker-entrypoint-initdb.d/02-copyright.sql:ro
+      - ./database/schema/kiosk_session_log.sql:/docker-entrypoint-initdb.d/03-kiosk-session-log.sql:ro
 
   backend:
     build:

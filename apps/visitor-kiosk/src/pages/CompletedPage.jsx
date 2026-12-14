@@ -1,6 +1,6 @@
 // --------------------------------
 // Visitor Management System
-// Version 0.1.6
+// Version 0.1.7
 // File: CompletedPage.jsx
 // Copyright: BigJ @2026
 // --------------------------------
@@ -15,7 +15,7 @@ export default function CompletedPage() {
     const navigate = useNavigate();
     const language = getLanguage();
     const registration = getRegistration();
-    const [secondsRemaining, setSecondsRemaining] = useState(4);
+    const [secondsRemaining, setSecondsRemaining] = useState(7);
 
     useEffect(() => {
         if (!registration?.signature) {
@@ -28,7 +28,7 @@ export default function CompletedPage() {
         const reset = window.setTimeout(() => {
             clearRegistration();
             navigate("/", { replace: true });
-        }, 4000);
+        }, 7000);
 
         return () => {
             window.clearInterval(countdown);
@@ -37,7 +37,7 @@ export default function CompletedPage() {
     }, [navigate, registration?.signature]);
 
     if (!registration?.signature) {
-        return <Navigate replace to="/visitor" />;
+        return <Navigate replace to="/" />;
     }
 
     const signedAt = new Intl.DateTimeFormat(language, {
@@ -57,7 +57,7 @@ export default function CompletedPage() {
             footer={
                 <div className="completion-footer">
                     <div className="completion-progress" aria-hidden="true">
-                        <span style={{ width: `${((4 - secondsRemaining) / 4) * 100}%` }} />
+                        <span style={{ width: `${((7 - secondsRemaining) / 7) * 100}%` }} />
                     </div>
                     <p>{translate(language, "returnHome")} {secondsRemaining} s</p>
                     <button className="text-button" onClick={startOver} type="button">

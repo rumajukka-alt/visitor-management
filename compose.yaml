@@ -1,3 +1,10 @@
+# --------------------------------
+# Visitor Management System
+# Version 0.1.7
+# File: compose.yaml
+# Copyright: BigJ @2026
+# --------------------------------
+
 services:
   postgres:
     image: postgres:16-alpine

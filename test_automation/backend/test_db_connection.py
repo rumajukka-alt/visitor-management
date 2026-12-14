@@ -1,6 +1,6 @@
 # --------------------------------
 # Visitor Management System
-# Version 0.1.6
+# Version 0.1.7
 # File: test_db_connection.py
 # Copyright: BigJ @2026
 # --------------------------------

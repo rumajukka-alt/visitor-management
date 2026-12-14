@@ -1,3 +1,10 @@
+# --------------------------------
+# Visitor Management System
+# Version 0.1.7
+# File: 0001_initial_schema.py
+# Copyright: BigJ @2026
+# --------------------------------
+
 from pathlib import Path
 
 from alembic import op

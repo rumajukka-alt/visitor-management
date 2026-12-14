@@ -1,6 +1,6 @@
 // --------------------------------
 // Visitor Management System
-// Version 0.1.6
+// Version 0.1.7
 // File: VisitorInfoPage.jsx
 // Copyright: BigJ @2026
 // --------------------------------
@@ -24,6 +24,8 @@ export default function VisitorInfoPage() {
         hostId: savedRegistration?.hostId ?? "",
     });
     const [activeField, setActiveField] = useState("name");
+    const [capsLock, setCapsLock] = useState(false);
+    const [symbolsLayout, setSymbolsLayout] = useState(false);
     const [hostsLoading, setHostsLoading] = useState(true);
     const [hostsError, setHostsError] = useState("");
 
@@ -54,9 +56,13 @@ export default function VisitorInfoPage() {
                 ? `${current[activeField]} `
                 : key === "backspace"
                     ? current[activeField].slice(0, -1)
-                    : `${current[activeField]}${key}`,
+                    : `${current[activeField]}${capsLock ? key.toLocaleUpperCase(language) : key}`,
         }));
     }
+
+    const keyboardRows = symbolsLayout
+        ? ["1234567890", "@#$%&-+()=^", ".,!?_/:;'\""]
+        : ["qwertyuiopå", "asdfghjklöä", "zxcvbnmæø"];
 
     function continueNext(event) {
         event.preventDefault();
@@ -163,17 +169,39 @@ export default function VisitorInfoPage() {
             )}
             {activeField !== "hostId" && (
                 <div className="screen-keyboard" aria-label={translate(language, "keyboard")}>
-                    {["qwertyuiop", "asdfghjkl", "zxcvbnm"].map((row) => (
+                    {keyboardRows.map((row, rowIndex) => (
                         <div className="keyboard-row" key={row}>
+                            {rowIndex === 2 && !symbolsLayout && (
+                                <button
+                                    aria-label={translate(language, "capsLock")}
+                                    aria-pressed={capsLock}
+                                    className={capsLock ? "keyboard-caps is-active" : "keyboard-caps"}
+                                    onClick={() => setCapsLock((current) => !current)}
+                                    type="button"
+                                >
+                                    ⇪
+                                </button>
+                            )}
                             {[...row].map((key) => (
-                                <button key={key} onClick={() => addKey(key)} type="button">{key}</button>
+                                <button key={key} onClick={() => addKey(key)} type="button">
+                                    {capsLock ? key.toLocaleUpperCase(language) : key}
+                                </button>
                             ))}
-                            {row === "zxcvbnm" && (
+                            {rowIndex === 2 && (
                                 <button aria-label="Backspace" onClick={() => addKey("backspace")} type="button">⌫</button>
                             )}
                         </div>
                     ))}
                     <div className="keyboard-row keyboard-row-last">
+                        <button
+                            aria-label={translate(language, symbolsLayout ? "letters" : "symbols")}
+                            aria-pressed={symbolsLayout}
+                            className="keyboard-layout-toggle"
+                            onClick={() => setSymbolsLayout((current) => !current)}
+                            type="button"
+                        >
+                            {symbolsLayout ? "ABC" : "?123"}
+                        </button>
                         <button className="keyboard-space" onClick={() => addKey("space")} type="button">
                             {translate(language, "space")}
                         </button>
